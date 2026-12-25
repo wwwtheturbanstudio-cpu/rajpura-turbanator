@@ -380,11 +380,11 @@ function renderCartDrawer() {
   const meterFill = document.getElementById("shippingMeterFill");
   meterFill.style.width = `${pct}%`;
   if (remaining <= 0 && subtotalCAD > 0) {
-    meterText.textContent = "✓ Free India Shipping unlocked, Sardar Ji!";
+    meterText.textContent = "✓ Free Shipping unlocked, Sardar Ji!";
     meterText.classList.add("unlocked");
     meterFill.classList.add("unlocked");
   } else {
-    meterText.textContent = `Shipping across India only · Add ${formatMoney(remaining, true)} for free delivery`;
+    meterText.textContent = `Worldwide Order · Add ${formatMoney(remaining, true)} for free delivery`;
     meterText.classList.remove("unlocked");
     meterFill.classList.remove("unlocked");
   }
@@ -539,7 +539,7 @@ function openCheckoutPreview() {
   const waSummary = encodeURIComponent(
     [
       `Sat Sri Akal ${BRAND.ownerName} (The Turban Studio)!`,
-      `I'd like to confirm this order (India Only):`,
+      `I'd like to confirm this order (Worldwide Order):`,
       ...state.cart.map((i) => `• ${i.qty}× ${i.title}${i.meta ? ` (${i.meta})` : ""}${i.customMsg ? ` | Box text: "${i.customMsg}"` : ""}`),
       hasTBD ? `Total: Quote on Request` : `Estimated Total: ${formatMoney(subtotal, true)}`,
       `Dhanvaad!`,
@@ -547,9 +547,9 @@ function openCheckoutPreview() {
   );
   closeCartDrawer();
   openModal(`
-    <span class="eyebrow">The Turban Studio · India Only Order Inquiry</span>
+    <span class="eyebrow">The Turban Studio · Worldwide Order Inquiry</span>
     <h2 class="display-title" style="font-size:32px;margin:8px 0 8px;">Order Summary</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Send your order directly to <strong>${esc(BRAND.ownerName)} (${esc(BRAND.phone)})</strong> on WhatsApp to confirm payment &amp; delivery across India. For failed transactions or technical issues, email <strong>${esc(BRAND.email)}</strong>.</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Send your order directly to <strong>${esc(BRAND.ownerName)} (${esc(BRAND.phone)})</strong> on WhatsApp to confirm payment &amp; worldwide order delivery. For failed transactions or technical issues, email <strong>${esc(BRAND.email)}</strong>.</p>
     <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
       ${state.cart.map((i) => `
         <div style="display:flex;justify-content:space-between;gap:12px;font-size:13.5px;">
@@ -563,7 +563,7 @@ function openCheckoutPreview() {
     </div>
     <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
       <span>Shipping Region</span>
-      <strong>India Only (from Rajpura, Punjab)</strong>
+      <strong>Worldwide Order (from Rajpura, Punjab, India)</strong>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:16px;">
       <strong>Estimated Total</strong>
@@ -860,7 +860,7 @@ function renderHome() {
         <div class="hero-copy">
           <span class="eyebrow eyebrow-light">Sat Sri Akal · Rajpura Turbanator · Nishan Singh Lubana</span>
           <h1 class="hero-title">Crowned in tradition, <em>tied in pride.</em></h1>
-          <p class="hero-sub">Official store of <strong>The Turban Studio</strong> (<strong>Rajpura Turbanator · @rajpura_turbanator</strong>) in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 16-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — shipping across <strong>India only</strong> with prices in INR, CAD, USD &amp; EUR.</p>
+          <p class="hero-sub">Official store of <strong>The Turban Studio</strong> (<strong>Rajpura Turbanator · @rajpura_turbanator</strong>) in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 16-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — <strong>Worldwide Order</strong> shipping with prices in INR, CAD, USD &amp; EUR.</p>
           <div class="hero-actions">
             <a href="#/shop/gift-boxes" class="btn btn-gold">Gift Boxes &amp; Combo</a>
             <a href="#/shop/turban-fifty" class="btn btn-outline-light">Turban &amp; Fifty</a>
@@ -869,7 +869,7 @@ function renderHome() {
           <div class="hero-metrics">
             <div class="hero-metric"><strong>${PRODUCTS.length}</strong><span>Curated Products</span></div>
             <div class="hero-metric"><strong>16</strong><span>Fifty Colors</span></div>
-            <div class="hero-metric"><strong>India</strong><span>Shipping Only</span></div>
+            <div class="hero-metric"><strong>Worldwide</strong><span>Orders</span></div>
           </div>
         </div>
 
@@ -895,7 +895,7 @@ function renderHome() {
 
       <div class="trust-strip">
         <div class="container trust-strip-inner">
-          <div class="trust-item"><span class="trust-icon">◆</span><span>Product shipping across India only (Rajpura, Punjab)</span></div>
+          <div class="trust-item"><span class="trust-icon">◆</span><span>Worldwide Order shipping from Rajpura, Punjab</span></div>
           <div class="trust-item"><span class="trust-icon">₹</span><span>View prices in INR, CAD, USD &amp; EUR anytime</span></div>
           <div class="trust-item"><span class="trust-icon">✉</span><span>Any query? Message ${esc(BRAND.phone)}</span></div>
           <div class="trust-item"><span class="trust-icon">↺</span><span>Refund if wrong color / mistake / wrong item (unwashed)</span></div>
@@ -1177,12 +1177,12 @@ function renderShop(categoryId = "all") {
   const title = activeCat ? activeCat.name : `Shop All ${PRODUCTS.length} Products`;
   const sub = activeCat
     ? activeCat.tagline
-    : `Shipping across India only · View prices in INR, CAD, USD & EUR · Any query? Message ${BRAND.ownerName} at ${BRAND.phone}.`;
+    : `Worldwide Order · View prices in INR, CAD, USD & EUR · Any query? Message ${BRAND.ownerName} at ${BRAND.phone}.`;
 
   main.innerHTML = `
     <section class="shop-hero">
       <div class="container">
-        <span class="eyebrow eyebrow-light">The Turban Studio · India Only</span>
+        <span class="eyebrow eyebrow-light">The Turban Studio · Worldwide Order</span>
         <h1>${esc(title)}</h1>
         <p>${esc(sub)}</p>
       </div>
@@ -1316,7 +1316,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
       lines.push(`Selected Option: ${v.label}`);
       if (reqColor) lines.push(`Requested Shade/Note: ${reqColor}`);
     }
-    lines.push(`Shipping: India Only. Please share availability & price. Dhanvaad!`);
+    lines.push(`Shipping: Worldwide Order. Please share availability & price. Dhanvaad!`);
     return lines.filter(Boolean).join("\n");
   };
 
@@ -1365,7 +1365,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
 
         <div class="pdp-details">
           <div class="pdp-info-eyebrow">
-            <span>THE TURBAN STUDIO · INDIA ONLY</span>
+            <span>THE TURBAN STUDIO · WORLDWIDE ORDER</span>
             ${product.badge ? `<span class="pc-badge pc-badge-gold">${esc(product.badge)}</span>` : ""}
           </div>
           <h1 class="pdp-title">${esc(product.title)}</h1>
@@ -1418,8 +1418,8 @@ function renderProduct(handle, params = new URLSearchParams()) {
               <div class="acc-item"><button class="acc-trigger">Washing &amp; Care Guide <span class="acc-plus">+</span></button><div class="acc-panel"><ul><li>Cold gentle wash separately with mild detergent for the first two washes.</li><li>Avoid bleach or high-heat tumble drying. Line dry in shade.</li></ul></div></div>
             ` : ""}
             <div class="acc-item">
-              <button class="acc-trigger">India Shipping &amp; Refund Policy <span class="acc-plus">+</span></button>
-              <div class="acc-panel"><p>Product orders ship across <strong>India only</strong> from Rajpura, Punjab within 2–3 business days. <strong>Refund Policy:</strong> Refund accepted <strong>only</strong> if the color is incorrect, there is a mistake in your order, or the wrong item was sent — and the item <strong>must NOT be washed</strong>. Contact ${esc(BRAND.ownerName)} (${esc(BRAND.phone)}) or email ${esc(BRAND.email)} within 48 hours of delivery.</p></div>
+              <button class="acc-trigger">Worldwide Order Shipping &amp; Refund Policy <span class="acc-plus">+</span></button>
+              <div class="acc-panel"><p>We accept <strong>Worldwide Orders</strong> shipped from Rajpura, Punjab within 2–3 business days. <strong>Refund Policy:</strong> Refund accepted <strong>only</strong> if the color is incorrect, there is a mistake in your order, or the wrong item was sent — and the item <strong>must NOT be washed</strong>. Contact ${esc(BRAND.ownerName)} (${esc(BRAND.phone)}) or email ${esc(BRAND.email)} within 48 hours of delivery.</p></div>
             </div>
           </div>
         </div>
@@ -1474,7 +1474,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
       priceCard.innerHTML = `
         <div class="pdp-price-main">
           <span class="price-tbd-tag">Price on Request · Discuss Later</span>
-          <span class="ship-chip">India Only · ${esc(BRAND.phone)}</span>
+          <span class="ship-chip">Worldwide Order · ${esc(BRAND.phone)}</span>
         </div>
         <div class="price-breakdown">Message ${esc(BRAND.ownerName)} on WhatsApp/SMS for latest price, bulk orders, or custom shade matching.</div>`;
       if (isGiftBox) {
@@ -1498,7 +1498,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
           <strong>${formatMoney(pInfo.price)}</strong>
           <s>${formatMoney(pInfo.compareAt)}</s>
           <span class="save-chip">Save ${formatMoney(pInfo.savings)}</span>
-          <span class="ship-chip">India Only</span>
+          <span class="ship-chip">Worldwide Order</span>
         </div>
         <div class="price-breakdown">Base ${formatMoney(pInfo.base)}${pInfo.lengthAdd > 0 ? ` + Length ${formatMoney(pInfo.lengthAdd)}` : ""} · Double (Stitched) Included · ${state.currency}</div>`;
       const activeCol = reqColor
@@ -1515,7 +1515,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
           <strong>${formatMoney(v.price)}</strong>
           ${hasSave ? `<s>${formatMoney(v.compareAt)}</s><span class="save-chip">Save ${formatMoney(v.compareAt - v.price)}</span>` : ""}
         </div>
-        <div class="price-breakdown">${esc(product.optionLabel)}: ${esc(v.label)} · ${state.currency} · India Only</div>`;
+        <div class="price-breakdown">${esc(product.optionLabel)}: ${esc(v.label)} · ${state.currency} · Worldwide Order</div>`;
       stickyMeta.textContent = `${v.label} · ${formatMoney(v.price, true)}`;
       addBtn.textContent = `Add to Bag — ${formatMoney(v.price * cfg.qty)}`;
     }
@@ -1928,7 +1928,7 @@ function renderGuides() {
 function renderTrackOrder() {
   const main = document.getElementById("main-content");
   main.innerHTML = `
-    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">India-Only Dispatch</span><h1>Track Your <em>Order</em></h1><p>Orders ship within India only from Rajpura, Punjab within 2–3 business days.</p></div></section>
+    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">Worldwide Order Dispatch</span><h1>Track Your <em>Order</em></h1><p>Worldwide orders ship from Rajpura, Punjab, India within 2–3 business days.</p></div></section>
     <section class="section"><div class="container" style="max-width:760px;"><div class="info-card">
       <form id="trackForm" style="display:flex;flex-direction:column;gap:14px;">
         <div><label for="trackNum" class="config-label">Order Number</label><input type="text" id="trackNum" class="text-input" placeholder="e.g. TS-48219" required /></div>
@@ -1940,14 +1940,14 @@ function renderTrackOrder() {
   document.getElementById("trackForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const num = document.getElementById("trackNum").value.trim().toUpperCase();
-    document.getElementById("trackOutput").innerHTML = `<div style="border-top:1px solid var(--line);padding-top:20px;"><span class="eyebrow">Demo Tracking Preview · ${esc(num)}</span><div class="track-steps"><div class="track-step done"><strong>1. Order Placed</strong>Received in Rajpura</div><div class="track-step done"><strong>2. Personalizing</strong>Double-stitched &amp; box prep</div><div class="track-step"><strong>3. Dispatched</strong>2–3 business days</div><div class="track-step"><strong>4. Delivered</strong>India Only (3–9 days)</div></div></div>`;
+    document.getElementById("trackOutput").innerHTML = `<div style="border-top:1px solid var(--line);padding-top:20px;"><span class="eyebrow">Demo Tracking Preview · ${esc(num)}</span><div class="track-steps"><div class="track-step done"><strong>1. Order Placed</strong>Received in Rajpura</div><div class="track-step done"><strong>2. Personalizing</strong>Double-stitched &amp; box prep</div><div class="track-step"><strong>3. Dispatched</strong>2–3 business days</div><div class="track-step"><strong>4. Delivered</strong>Worldwide Order (dispatched from Punjab)</div></div></div>`;
   });
 }
 
 function renderContact() {
   const main = document.getElementById("main-content");
   main.innerHTML = `
-    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">India Only · Direct Support</span><h1>Contact <em>The Turban Studio</em></h1><p>Message ${esc(BRAND.ownerName)} on ${esc(BRAND.phone)} for any query, or email ${esc(BRAND.email)} for order, failed transaction, or technical issues.</p></div></section>
+    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">Worldwide Order · Direct Support</span><h1>Contact <em>The Turban Studio</em></h1><p>Message ${esc(BRAND.ownerName)} on ${esc(BRAND.phone)} for any query, or email ${esc(BRAND.email)} for order, failed transaction, or technical issues.</p></div></section>
     <section class="section"><div class="container two-col-grid">
       <div class="info-card"><span class="eyebrow">Send a Query / Issue</span><h2 class="display-title" style="font-size:32px;margin:8px 0 10px;">Get in touch</h2>
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">${esc(BRAND.emailSupportNote)}</p>
@@ -1960,7 +1960,7 @@ function renderContact() {
         </form>
       </div>
       <div style="display:flex;flex-direction:column;gap:24px;">
-        <div class="info-card"><span class="eyebrow">Direct Support</span><h3 class="display-title" style="font-size:28px;margin:8px 0 12px;">${esc(BRAND.ownerName)}</h3><ul style="display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--ink-soft);"><li><strong>Call / WhatsApp:</strong> <a href="tel:${esc(BRAND.phoneHref)}" style="color:var(--bronze);font-weight:700;">${esc(BRAND.phone)}</a> (<a href="https://wa.me/${esc(BRAND.whatsappNumber)}" target="_blank" rel="noopener" style="color:#1f6b47;font-weight:700;">Chat &rarr;</a>)</li><li><strong>Email (Issues &amp; Queries):</strong> <a href="mailto:${esc(BRAND.email)}" style="color:var(--bronze);">${esc(BRAND.email)}</a></li><li><strong>Instagram:</strong> <a href="${esc(BRAND.socials.instagram)}" target="_blank" rel="noopener" style="color:var(--bronze);">${esc(BRAND.socials.instagramHandle)}</a></li><li><strong>Shipping:</strong> India Only (Rajpura, Punjab)</li><li><strong>Hours:</strong> ${esc(BRAND.hours)}</li></ul></div>
+        <div class="info-card"><span class="eyebrow">Direct Support</span><h3 class="display-title" style="font-size:28px;margin:8px 0 12px;">${esc(BRAND.ownerName)}</h3><ul style="display:flex;flex-direction:column;gap:10px;font-size:14.5px;color:var(--ink-soft);"><li><strong>Call / WhatsApp:</strong> <a href="tel:${esc(BRAND.phoneHref)}" style="color:var(--bronze);font-weight:700;">${esc(BRAND.phone)}</a> (<a href="https://wa.me/${esc(BRAND.whatsappNumber)}" target="_blank" rel="noopener" style="color:#1f6b47;font-weight:700;">Chat &rarr;</a>)</li><li><strong>Email (Issues &amp; Queries):</strong> <a href="mailto:${esc(BRAND.email)}" style="color:var(--bronze);">${esc(BRAND.email)}</a></li><li><strong>Instagram:</strong> <a href="${esc(BRAND.socials.instagram)}" target="_blank" rel="noopener" style="color:var(--bronze);">${esc(BRAND.socials.instagramHandle)}</a></li><li><strong>Shipping:</strong> Worldwide Order (from Rajpura, Punjab, India)</li><li><strong>Hours:</strong> ${esc(BRAND.hours)}</li></ul></div>
         <div class="info-card"><span class="eyebrow">Frequently Asked</span><div class="accordions" style="margin-top:12px;">${FAQS.map((f, idx) => `<div class="acc-item ${idx === 0 ? "open" : ""}"><button class="acc-trigger">${esc(f.q)} <span class="acc-plus">+</span></button><div class="acc-panel"><p>${esc(f.a)}</p></div></div>`).join("")}</div></div>
       </div>
     </div></section>

@@ -1,5 +1,5 @@
 // =========================================================================
-// TURBAN STUDIO — Curated Product Catalog (17 Active Products · India Only)
+// TURBAN STUDIO — Curated Product Catalog (17 Active Products · Worldwide Order)
 // Owner: Nishan Singh Lubana | +91 9888565571 | www.theturbanstudio@gmail.com
 // Categories:
 //   - Dastaar Gift Boxes & Combo with Accessories (3): Foundation, Essential, Duo
@@ -25,7 +25,7 @@ export const BRAND = {
   whatsappNumber: "919888565571",
   hours: "Monday–Sunday, 9:00 AM – 8:00 PM IST",
   location: "Rajpura, Punjab, India",
-  shippingRegion: "India Only",
+  shippingRegion: "Worldwide Order",
   freeShippingThresholdCAD: 80, // ~₹4,960 INR display threshold
   currencies: {
     INR: { code: "INR", symbol: "₹", label: "INR ₹ (Rupees)", rateFromCAD: 62, decimals: 0 },
@@ -68,7 +68,7 @@ export const BRAND = {
 };
 
 export const ANNOUNCEMENTS = [
-  "SAT SRI AKAL, SARDAR JI — SHIPPING ACROSS INDIA ONLY · VIEW PRICES IN INR, CAD, USD & EUR",
+  "SAT SRI AKAL, SARDAR JI — WORLDWIDE ORDER · VIEW PRICES IN INR, CAD, USD & EUR",
   "FOR ANY QUERY OR CUSTOM SHADE — WHATSAPP OR MESSAGE NISHAN SINGH LUBANA AT +91 9888565571",
   "WEDDING & OCCASION TURBAN TYING BOOKINGS (PUNJAB, INDIA & DUBAI) — CALL +91 9888565571 ONLY",
   "ORDER, PAYMENT OR TECHNICAL ISSUE? EMAIL WWW.THETURBANSTUDIO@GMAIL.COM",
@@ -274,7 +274,7 @@ export const PRODUCTS = [
     defaultLength: 6.5,
     lengths: [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5],
     baajChoices: ["royal-engraved", "round-head"],
-    shortDesc: "Our flagship heirloom gift for weddings, birthdays, and special milestones. Includes a custom double-stitched pagg, boar-bristle beard brush, Tahli wood Kanga, choice of Royal Engraved or Round Head Baaj, pins, Fifty, and custom box — shipping across India.",
+    shortDesc: "Our flagship heirloom gift for weddings, birthdays, and special milestones. Includes a custom double-stitched pagg, boar-bristle beard brush, Tahli wood Kanga, choice of Royal Engraved or Round Head Baaj, pins, Fifty, and custom box — worldwide order shipping.",
     included: [
       "1× Premium Double-Washed, Double-Stitched Turban (Full Voile or Rubia Voile)",
       "1× Curved Natural Boar-Bristle Beard Brush",
@@ -329,7 +329,7 @@ export const PRODUCTS = [
     defaultLength: 6.5,
     lengths: [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5],
     baajChoices: ["round-head", "royal-engraved"],
-    shortDesc: "Pair two distinct double-stitched shades — one for everyday office shaan, one for weddings and celebrations. Ships across India in our signature matte-black keepsake box.",
+    shortDesc: "Pair two distinct double-stitched shades — one for everyday office shaan, one for weddings and celebrations. Ships worldwide in our signature matte-black keepsake box.",
     included: [
       "2× Custom Double-Washed, Double-Stitched Turbans (Mix & Match any 2 colors, lengths & fabrics)",
       "2× Soft Fifty Under-Turban Cloths (Black or White)",
@@ -442,7 +442,7 @@ export const PRODUCTS = [
       "Black (Common) & White (Common) always stocked",
       "14 additional color-matched Fifty shades",
       "Soft breathable cotton weave with neat stitched pleats",
-      "Ships across India only · Message on WhatsApp for pricing",
+      "Worldwide Order · Message on WhatsApp for pricing",
     ],
     images: FIFTY_COLORS.map((f) => f.image),
   },
@@ -919,12 +919,12 @@ export const REVIEWS = [
 
 export const POLICIES = {
   shipping: {
-    title: "Shipping Policy (India Only)",
+    title: "Shipping Policy (Worldwide Order)",
     updated: "Last updated 2026",
     sections: [
-      { h: "India-Only Delivery", p: "The Turban Studio ships product orders within India only from Rajpura, Punjab. For wedding & occasion turban-tying bookings, Nishan Singh Lubana travels all over Punjab, India, and international destinations like Dubai (call +91 9888565571 only)." },
+      { h: "Worldwide Order Delivery", p: "The Turban Studio accepts worldwide orders dispatched from Rajpura, Punjab, India. For wedding & occasion turban-tying bookings, Nishan Singh Lubana travels all over Punjab, India, and international destinations like Dubai (call +91 9888565571 only)." },
       { h: "Processing & Dispatch", p: "Orders are handcrafted, personalized, and dispatched from Rajpura, Punjab within 2–3 business days (excluding public holidays)." },
-      { h: "Delivery Time & Tracking", p: "Standard delivery takes 3–5 days within Punjab & North India and 5–9 business days across the rest of India. Free shipping applies on qualifying combo orders." },
+      { h: "Delivery Time & Tracking", p: "Standard delivery takes 3–5 days within Punjab & North India, 5–9 business days across India, and varies by destination for worldwide orders. Free shipping applies on qualifying combo orders." },
       { h: "Need Help With an Order?", p: "Message Nishan Singh Lubana on WhatsApp/SMS at +91 9888565571 or email any order, transaction, or technical issue to www.theturbanstudio@gmail.com." },
     ],
   },
@@ -954,7 +954,7 @@ export const POLICIES = {
     title: "Privacy Policy",
     updated: "Last updated 2026",
     sections: [
-      { h: "Information We Collect", p: "We collect only the details needed to fulfill and personalize your order — name, Indian shipping address, email, phone number, and your custom box inscription." },
+      { h: "Information We Collect", p: "We collect only the details needed to fulfill and personalize your order — name, shipping address, email, phone number, and your custom box inscription." },
       { h: "How We Protect Your Data", p: "We never sell your personal information to third parties. Contact www.theturbanstudio@gmail.com with any privacy or technical concern." },
     ],
   },
@@ -962,7 +962,7 @@ export const POLICIES = {
     title: "Terms of Service",
     updated: "Last updated 2026",
     sections: [
-      { h: "Multi-Currency Display & Availability", p: "Product orders are fulfilled in India only. Prices can be viewed in INR (₹), CAD ($), USD ($), or EUR (€) as approximate converted estimates. Single Turban, Turban Fifty, and Simple Baaj / Salai pricing is confirmed directly on WhatsApp (+91 9888565571)." },
+      { h: "Multi-Currency Display & Availability", p: "We accept worldwide orders fulfilled from Rajpura, Punjab, India. Prices can be viewed in INR (₹), CAD ($), USD ($), or EUR (€) as approximate converted estimates. Single Turban, Turban Fifty, and Simple Baaj / Salai pricing is confirmed directly on WhatsApp (+91 9888565571)." },
       { h: "Custom Box Messages", p: "Please double-check spelling and capitalization before submitting personalized gift box notes. Inscriptions are printed exactly as entered." },
     ],
   },
@@ -974,8 +974,8 @@ export const FAQS = [
     a: "Refunds are accepted ONLY if the color is incorrect, there is a mistake in your order, or you received the wrong item — and the turban must NOT be washed. Washed items are not eligible for refund.",
   },
   {
-    q: "Do you ship outside India?",
-    a: "Product shipping is available within India only (dispatched from Rajpura, Punjab). However, for wedding & occasion turban-tying bookings, Nishan Singh Lubana travels across Punjab, India, and internationally including Dubai — call +91 9888565571 only.",
+    q: "Do you accept worldwide orders?",
+    a: "Yes — we accept worldwide orders dispatched from Rajpura, Punjab, India. However, for wedding & occasion turban-tying bookings, Nishan Singh Lubana travels across Punjab, India, and internationally including Dubai — call +91 9888565571 only.",
   },
   {
     q: "How can I request a custom turban or Fifty color?",
