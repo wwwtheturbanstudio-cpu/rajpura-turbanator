@@ -18,7 +18,7 @@ import {
 // =========================================================================
 // State & Helpers (Multi-Currency: INR Default, CAD, USD, EUR)
 // =========================================================================
-const STORAGE_CART = "turban_studio_cart_v3";
+const STORAGE_CART = "turban_studio_cart_v4";
 const STORAGE_WISH = "turban_studio_wish_v3";
 const STORAGE_CURR = "turban_studio_curr_v3";
 const STORAGE_FEEDBACK = "turban_studio_feedback_v1";
@@ -79,9 +79,9 @@ function esc(str = "") {
     .replace(/'/g, "&#39;");
 }
 
-function formatMoney(cadAmount, showCode = false) {
+function formatMoney(inrAmount, showCode = false) {
   const curr = BRAND.currencies[state.currency] || BRAND.currencies.INR;
-  const val = cadAmount * curr.rateFromCAD;
+  const val = inrAmount * curr.rateFromINR;
   const numStr =
     curr.decimals === 0
       ? Math.round(val).toLocaleString("en-IN")
@@ -90,14 +90,18 @@ function formatMoney(cadAmount, showCode = false) {
   return showCode ? `${formatted} ${curr.code}` : formatted;
 }
 
+function shippingRangeText(showCode = false) {
+  return `${formatMoney(BRAND.shippingMinINR)}–${formatMoney(BRAND.shippingMaxINR, showCode)}`;
+}
+
 function getProductPrimaryImage(product) {
   if (product.primaryImage) return product.primaryImage;
   if (product.colorImages) return product.colorImages[product.defaultColor] || product.images[0];
   return product.images[0];
 }
 
-function getCartSubtotalCAD() {
-  return state.cart.reduce((sum, item) => sum + (item.isTBD ? 0 : item.priceCAD * item.qty), 0);
+function getCartSubtotalINR() {
+  return state.cart.reduce((sum, item) => sum + (item.isTBD ? 0 : item.priceINR * item.qty), 0);
 }
 
 function showToast(message) {
@@ -332,7 +336,7 @@ function renderSearchResults(query) {
         <img src="${esc(getProductPrimaryImage(p))}" alt="${esc(p.title)}" loading="lazy" />
         <div class="search-result-info">
           <strong>${esc(p.title)}</strong>
-          <span>${p.priceTBD ? "Price on Request" : p.priceMin !== p.priceMax ? `From ${formatMoney(p.priceMin)}` : formatMoney(p.priceMin)}</span>
+          <span>${p.priceTBD ? "Price on Request" : `${formatMoney(p.priceMin)} (+ ${shippingRangeText()} ship)`}</span>
         </div>
       </a>`
     )
@@ -368,26 +372,17 @@ function renderCartDrawer() {
   const foot = document.getElementById("cartFoot");
   const upsell = document.getElementById("cartUpsell");
   const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
-  const subtotalCAD = getCartSubtotalCAD();
+  const subtotalINR = getCartSubtotalINR();
   const hasTBD = state.cart.some((i) => i.isTBD);
 
   document.getElementById("cartHeadCount").textContent = `${totalQty} item${totalQty === 1 ? "" : "s"}`;
 
-  const threshold = BRAND.freeShippingThresholdCAD;
-  const remaining = Math.max(0, threshold - subtotalCAD);
-  const pct = Math.min(100, (subtotalCAD / threshold) * 100);
   const meterText = document.getElementById("shippingMeterText");
   const meterFill = document.getElementById("shippingMeterFill");
-  meterFill.style.width = `${pct}%`;
-  if (remaining <= 0 && subtotalCAD > 0) {
-    meterText.textContent = "✓ Free Shipping unlocked, Sardar Ji!";
-    meterText.classList.add("unlocked");
-    meterFill.classList.add("unlocked");
-  } else {
-    meterText.textContent = `Worldwide Order · Add ${formatMoney(remaining, true)} for free delivery`;
-    meterText.classList.remove("unlocked");
-    meterFill.classList.remove("unlocked");
-  }
+  meterFill.style.width = state.cart.length ? "100%" : "0%";
+  meterText.textContent = `Shipping charges: ${shippingRangeText()} (varies by city / location) · Worldwide Order`;
+  meterText.classList.remove("unlocked");
+  meterFill.classList.remove("unlocked");
 
   if (!state.cart.length) {
     foot.classList.add("hidden");
@@ -416,7 +411,7 @@ function renderCartDrawer() {
               <button data-cart-inc="${idx}" aria-label="Increase quantity">+</button>
             </div>
             <div style="display:flex;align-items:center;gap:12px;">
-              <strong>${item.isTBD ? "Price TBD" : formatMoney(item.priceCAD * item.qty)}</strong>
+              <strong>${item.isTBD ? "Price TBD" : formatMoney(item.priceINR * item.qty)}</strong>
               <button class="cart-remove" data-cart-rm="${idx}">Remove</button>
             </div>
           </div>
@@ -425,11 +420,11 @@ function renderCartDrawer() {
       )
       .join("");
 
-    document.getElementById("cartSubtotal").textContent = hasTBD && subtotalCAD > 0
-      ? `${formatMoney(subtotalCAD, true)} + TBD`
+    document.getElementById("cartSubtotal").textContent = hasTBD && subtotalINR > 0
+      ? `${formatMoney(subtotalINR)} + ${shippingRangeText(true)} ship`
       : hasTBD
       ? "Quote on Request"
-      : formatMoney(subtotalCAD, true);
+      : `${formatMoney(subtotalINR)} (+ ${shippingRangeText(true)} ship)`;
 
     body.querySelectorAll("[data-cart-dec]").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -463,12 +458,12 @@ function renderCartDrawer() {
   if (candidate) {
     const upPrice = candidate.variants[0].price;
     upsell.innerHTML = `
-      <h4>${remaining > 0 ? "Popular add-on for your dastaar" : "Complete your dastaar kit"}</h4>
+      <h4>Complete your dastaar kit</h4>
       <div class="upsell-row">
         <img src="${esc(getProductPrimaryImage(candidate))}" alt="${esc(candidate.title)}" style="object-fit:contain;background:#fff;" />
         <div class="upsell-row-info">
           <strong>${esc(candidate.title)}</strong>
-          <span>${formatMoney(upPrice)}</span>
+          <span>${formatMoney(upPrice)} (+ ${shippingRangeText()} ship)</span>
         </div>
         <button class="btn btn-outline btn-sm" id="cartQuickUpsell">+ Add</button>
       </div>`;
@@ -478,7 +473,7 @@ function renderCartDrawer() {
         handle: candidate.handle,
         title: candidate.title,
         image: getProductPrimaryImage(candidate),
-        priceCAD: upPrice,
+        priceINR: upPrice,
         qty: 1,
         meta: candidate.variants[0].label,
       });
@@ -525,7 +520,7 @@ function openWishlistModal() {
           <img src="${esc(getProductPrimaryImage(p))}" alt="${esc(p.title)}" style="width:58px;height:58px;object-fit:contain;border-radius:6px;background:#fff;" />
           <div style="flex:1;">
             <strong style="display:block;font-size:14px;">${esc(p.title)}</strong>
-            <span style="font-size:12.5px;color:var(--bronze);font-weight:600;">${p.priceTBD ? "Price on Request" : formatMoney(p.priceMin)}</span>
+            <span style="font-size:12.5px;color:var(--bronze);font-weight:600;">${p.priceTBD ? "Price on Request" : `${formatMoney(p.priceMin)} (+ ${shippingRangeText()} ship)`}</span>
           </div>
           <a href="#/product/${esc(p.handle)}" class="btn btn-primary btn-sm" onclick="document.getElementById('modalBackdrop').classList.add('hidden')">View</a>
         </div>`).join("")}
@@ -534,14 +529,18 @@ function openWishlistModal() {
 }
 
 function openCheckoutPreview() {
-  const subtotal = getCartSubtotalCAD();
+  const subtotal = getCartSubtotalINR();
   const hasTBD = state.cart.some((i) => i.isTBD);
+  const estLow = subtotal + BRAND.shippingMinINR;
+  const estHigh = subtotal + BRAND.shippingMaxINR;
   const waSummary = encodeURIComponent(
     [
       `Sat Sri Akal ${BRAND.ownerName} (The Turban Studio)!`,
       `I'd like to confirm this order (Worldwide Order):`,
       ...state.cart.map((i) => `• ${i.qty}× ${i.title}${i.meta ? ` (${i.meta})` : ""}${i.customMsg ? ` | Box text: "${i.customMsg}"` : ""}`),
-      hasTBD ? `Total: Quote on Request` : `Estimated Total: ${formatMoney(subtotal, true)}`,
+      hasTBD
+        ? `Total: Quote on Request`
+        : `Items Subtotal: ${formatMoney(subtotal, true)}\nShipping Charges (varies by city / location): ${shippingRangeText(true)}\nEstimated Total: ${formatMoney(estLow)}–${formatMoney(estHigh, true)}`,
       `Dhanvaad!`,
     ].join("\n")
   );
@@ -549,7 +548,7 @@ function openCheckoutPreview() {
   openModal(`
     <span class="eyebrow">The Turban Studio · Worldwide Order Inquiry</span>
     <h2 class="display-title" style="font-size:32px;margin:8px 0 8px;">Order Summary</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Send your order directly to <strong>${esc(BRAND.ownerName)} (${esc(BRAND.phone)})</strong> on WhatsApp to confirm payment &amp; worldwide order delivery. For failed transactions or technical issues, email <strong>${esc(BRAND.email)}</strong>.</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Send your order directly to <strong>${esc(BRAND.ownerName)} (${esc(BRAND.phone)})</strong> on WhatsApp to confirm payment &amp; exact city shipping charges. For failed transactions or technical issues, email <strong>${esc(BRAND.email)}</strong>.</p>
     <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
       ${state.cart.map((i) => `
         <div style="display:flex;justify-content:space-between;gap:12px;font-size:13.5px;">
@@ -558,16 +557,24 @@ function openCheckoutPreview() {
             ${i.meta ? `<div style="font-size:11.5px;color:var(--muted);">${esc(i.meta)}</div>` : ""}
             ${i.customMsg ? `<div style="font-size:11.5px;color:var(--bronze);font-style:italic;">Box text: “${esc(i.customMsg)}”</div>` : ""}
           </div>
-          <span style="white-space:nowrap;font-weight:600;">${i.isTBD ? "TBD" : formatMoney(i.priceCAD * i.qty)}</span>
+          <span style="white-space:nowrap;font-weight:600;">${i.isTBD ? "TBD" : formatMoney(i.priceINR * i.qty)}</span>
         </div>`).join("")}
     </div>
     <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+      <span>Items Subtotal</span>
+      <strong>${formatMoney(subtotal, true)}</strong>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+      <span>Shipping Charges (varies by city / location)</span>
+      <strong>${shippingRangeText(true)}</strong>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
       <span>Shipping Region</span>
-      <strong>Worldwide Order (from Rajpura, Punjab, India)</strong>
+      <strong>Worldwide Order (from Rajpura, Punjab)</strong>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:16px;">
       <strong>Estimated Total</strong>
-      <strong>${hasTBD ? (subtotal > 0 ? `${formatMoney(subtotal, true)} + TBD` : "Quote on Request") : formatMoney(subtotal, true)}</strong>
+      <strong>${hasTBD ? (subtotal > 0 ? `${formatMoney(subtotal, true)} + TBD` : "Quote on Request") : `${formatMoney(estLow)}–${formatMoney(estHigh, true)}`}</strong>
     </div>
     <p style="font-size:11.5px;color:var(--sale);margin-bottom:16px;">Refund eligible ONLY if wrong color, order mistake, or wrong item — must NOT be washed.</p>
     <a href="https://wa.me/${esc(BRAND.whatsappNumber)}?text=${waSummary}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-bottom:10px;">Send Order on WhatsApp (${esc(BRAND.phone)}) &rarr;</a>
@@ -603,14 +610,7 @@ function productCardHTML(p) {
   const isFifty = p.type === "fifty";
   const isSensitive = Boolean(p.enable3D);
   const catLabel = CATEGORIES.find((c) => c.id === p.category)?.shortName || "";
-  const compareAt =
-    !p.priceTBD && p.type === "gift-box-single"
-      ? 86.99
-      : !p.priceTBD && p.compareAtBase && p.compareAtBase > p.priceMin
-      ? p.compareAtBase
-      : !p.priceTBD && p.compareAt5m && p.compareAt5m > p.priceMin
-      ? p.compareAt5m
-      : null;
+  const compareAt = null;
 
   const cardImg = getProductPrimaryImage(p);
 
@@ -658,7 +658,7 @@ function productCardHTML(p) {
             ${
               p.priceTBD
                 ? `<strong style="color:var(--bronze);font-style:italic;">Price TBD</strong>`
-                : `<strong>${p.priceMin !== p.priceMax ? `From ${formatMoney(p.priceMin)}` : formatMoney(p.priceMin)}</strong>${compareAt ? `<s>${formatMoney(compareAt)}</s>` : ""}`
+                : `<strong>${p.priceMin !== p.priceMax ? `From ${formatMoney(p.priceMin)}` : formatMoney(p.priceMin)}</strong><div class="pc-ship-note">+ ${shippingRangeText()} shipping</div>`
             }
           </div>
           <a href="#/product/${esc(p.handle)}" class="pc-cta">${isGiftBox ? "Configure" : isFifty ? "Pick Color" : "View"}</a>
@@ -881,7 +881,7 @@ function renderHome() {
                 <strong>Duo Turban Gift Box</strong>
                 <span>Crowned in Tradition · Tied in Pride</span>
               </div>
-              <a href="#/product/turban-duo-set" class="hero-float-pill">${formatMoney(155.99)}</a>
+              <a href="#/product/turban-duo-set" class="hero-float-pill">${formatMoney(3000)}</a>
             </div>
           </div>
           <div class="hero-card">
@@ -895,7 +895,7 @@ function renderHome() {
 
       <div class="trust-strip">
         <div class="container trust-strip-inner">
-          <div class="trust-item"><span class="trust-icon">◆</span><span>Worldwide Order shipping from Rajpura, Punjab</span></div>
+          <div class="trust-item"><span class="trust-icon">◆</span><span>Worldwide Order · Shipping ₹50–₹100 (varies by city)</span></div>
           <div class="trust-item"><span class="trust-icon">₹</span><span>View prices in INR, CAD, USD &amp; EUR anytime</span></div>
           <div class="trust-item"><span class="trust-icon">✉</span><span>Any query? Message ${esc(BRAND.phone)}</span></div>
           <div class="trust-item"><span class="trust-icon">↺</span><span>Refund if wrong color / mistake / wrong item (unwashed)</span></div>
@@ -978,9 +978,9 @@ function renderHome() {
             <span class="eyebrow">Pagg Pin Vault</span>
             <h2>Heavy-duty <em>stainless steel pins</em></h2>
           </div>
-          <a href="#/shop/pagg-pins" class="section-link">View Pagg Pins (3) &rarr;</a>
+          <a href="#/shop/pagg-pins" class="section-link">View Pagg Pins (2) &rarr;</a>
         </div>
-        <div class="product-grid product-grid-3">${pinList.map(productCardHTML).join("")}</div>
+        <div class="two-col-grid">${pinList.map(productCardHTML).join("")}</div>
       </div>
     </section>
 
@@ -1169,15 +1169,15 @@ function bindHomeInteractions() {
 }
 
 // =========================================================================
-// VIEW 2: Shop & Filtered Catalog (17 Products)
+// VIEW 2: Shop & Filtered Catalog (15 Products)
 // =========================================================================
 function renderShop(categoryId = "all") {
   const main = document.getElementById("main-content");
   const activeCat = categoryId === "all" ? null : CATEGORIES.find((c) => c.id === categoryId);
   const title = activeCat ? activeCat.name : `Shop All ${PRODUCTS.length} Products`;
   const sub = activeCat
-    ? activeCat.tagline
-    : `Worldwide Order · View prices in INR, CAD, USD & EUR · Any query? Message ${BRAND.ownerName} at ${BRAND.phone}.`;
+    ? `${activeCat.tagline} · Shipping charges ${shippingRangeText(true)} (vary by city / location).`
+    : `Worldwide Order · Shipping charges ${shippingRangeText(true)} (vary by city / location) · View prices in INR, CAD, USD & EUR.`;
 
   main.innerHTML = `
     <section class="shop-hero">
@@ -1316,7 +1316,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
       lines.push(`Selected Option: ${v.label}`);
       if (reqColor) lines.push(`Requested Shade/Note: ${reqColor}`);
     }
-    lines.push(`Shipping: Worldwide Order. Please share availability & price. Dhanvaad!`);
+    lines.push(`Shipping: Worldwide Order (${shippingRangeText(true)}, varies by city). Please confirm availability & final total. Dhanvaad!`);
     return lines.filter(Boolean).join("\n");
   };
 
@@ -1400,7 +1400,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
                   <img src="${esc(getProductPrimaryImage(a))}" alt="${esc(a.title)}" style="object-fit:contain;background:#fff;padding:2px;" />
                   <div class="addon-info">
                     <strong>${esc(a.title)}</strong>
-                    <span>${a.priceTBD ? "Price TBD" : formatMoney(a.variants[0].price)}</span>
+                    <span>${a.priceTBD ? "Price TBD" : `${formatMoney(a.variants[0].price)} (+ ${shippingRangeText()} ship)`}</span>
                   </div>
                   <button class="btn btn-outline btn-sm" data-addon-add="${esc(a.handle)}">+ Add</button>
                 </div>`).join("")}
@@ -1419,7 +1419,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
             ` : ""}
             <div class="acc-item">
               <button class="acc-trigger">Worldwide Order Shipping &amp; Refund Policy <span class="acc-plus">+</span></button>
-              <div class="acc-panel"><p>We accept <strong>Worldwide Orders</strong> shipped from Rajpura, Punjab within 2–3 business days. <strong>Refund Policy:</strong> Refund accepted <strong>only</strong> if the color is incorrect, there is a mistake in your order, or the wrong item was sent — and the item <strong>must NOT be washed</strong>. Contact ${esc(BRAND.ownerName)} (${esc(BRAND.phone)}) or email ${esc(BRAND.email)} within 48 hours of delivery.</p></div>
+              <div class="acc-panel"><p>We accept <strong>Worldwide Orders</strong> shipped from Rajpura, Punjab within 2–3 business days. <strong>Shipping charges: ${shippingRangeText(true)}</strong> (varies by city / location). <strong>Refund Policy:</strong> Refund accepted <strong>only</strong> if the color is incorrect, there is a mistake in your order, or the wrong item was sent — and the item <strong>must NOT be washed</strong>. Contact ${esc(BRAND.ownerName)} (${esc(BRAND.phone)}) or email ${esc(BRAND.email)} within 48 hours of delivery.</p></div>
             </div>
           </div>
         </div>
@@ -1496,27 +1496,24 @@ function renderProduct(handle, params = new URLSearchParams()) {
       priceCard.innerHTML = `
         <div class="pdp-price-main">
           <strong>${formatMoney(pInfo.price)}</strong>
-          <s>${formatMoney(pInfo.compareAt)}</s>
-          <span class="save-chip">Save ${formatMoney(pInfo.savings)}</span>
-          <span class="ship-chip">Worldwide Order</span>
+          <span class="ship-chip">+ ${shippingRangeText()} shipping</span>
         </div>
-        <div class="price-breakdown">Base ${formatMoney(pInfo.base)}${pInfo.lengthAdd > 0 ? ` + Length ${formatMoney(pInfo.lengthAdd)}` : ""} · Double (Stitched) Included · ${state.currency}</div>`;
+        <div class="price-breakdown">Shipping charges ${shippingRangeText(true)} vary by city / location · Est. total ${formatMoney(pInfo.price + BRAND.shippingMinINR)}–${formatMoney(pInfo.price + BRAND.shippingMaxINR, true)} · Double (Stitched) Included</div>`;
       const activeCol = reqColor
         ? `Requested: ${reqColor}`
         : TURBAN_COLORS.find((c) => c.id === cfg.color)?.name || "";
-      stickyMeta.textContent = `${activeCol} · ${cfg.length}m · ${formatMoney(pInfo.price, true)}`;
+      stickyMeta.textContent = `${activeCol} · ${cfg.length}m · ${formatMoney(pInfo.price)} (+ ${shippingRangeText()} ship)`;
       addBtn.textContent = `Add to Bag — ${formatMoney(pInfo.price * cfg.qty)}`;
       syncShadeRequestLinks();
     } else {
       const v = product.variants.find((x) => x.id === cfg.variantId) || product.variants[0];
-      const hasSave = v.compareAt && v.compareAt > v.price;
       priceCard.innerHTML = `
         <div class="pdp-price-main">
           <strong>${formatMoney(v.price)}</strong>
-          ${hasSave ? `<s>${formatMoney(v.compareAt)}</s><span class="save-chip">Save ${formatMoney(v.compareAt - v.price)}</span>` : ""}
+          <span class="ship-chip">+ ${shippingRangeText()} shipping</span>
         </div>
-        <div class="price-breakdown">${esc(product.optionLabel)}: ${esc(v.label)} · ${state.currency} · Worldwide Order</div>`;
-      stickyMeta.textContent = `${v.label} · ${formatMoney(v.price, true)}`;
+        <div class="price-breakdown">${esc(product.optionLabel)}: ${esc(v.label)} · Shipping charges ${shippingRangeText(true)} vary by city / location · Est. total ${formatMoney(v.price + BRAND.shippingMinINR)}–${formatMoney(v.price + BRAND.shippingMaxINR, true)}</div>`;
+      stickyMeta.textContent = `${v.label} · ${formatMoney(v.price)} (+ ${shippingRangeText()} ship)`;
       addBtn.textContent = `Add to Bag — ${formatMoney(v.price * cfg.qty)}`;
     }
   };
@@ -1693,7 +1690,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
           </div>
         </div>
         <div class="shade-request-box">
-          <div class="shade-request-head">Message ${esc(BRAND.ownerName)} for Fifty Price / Custom Shade</div>
+          <div class="shade-request-head">Message ${esc(BRAND.ownerName)} for Custom Fifty Shade / Bulk Pack</div>
           <p class="shade-request-sub">Need a different Fifty shade or bulk wedding pack? Send a quick message on WhatsApp or SMS to <strong>${esc(BRAND.phone)}</strong>.</p>
           <input type="text" id="customShadeRequest" class="text-input" value="${esc(cfg.shadeRequest)}" placeholder="Any extra shade or quantity note (optional)..." />
           <div class="shade-request-actions">
@@ -1827,8 +1824,8 @@ function renderProduct(handle, params = new URLSearchParams()) {
         handle: product.handle,
         title: product.title,
         image: (product.colorImages && product.colorImages[cfg.color]) || getProductPrimaryImage(product),
-        priceCAD: pInfo.price,
-        isTBD: Boolean(product.priceTBD || reqColor),
+        priceINR: pInfo.price,
+        isTBD: Boolean(product.priceTBD),
         qty: cfg.qty,
         meta,
         customMsg: cfg.customMsg.trim(),
@@ -1840,7 +1837,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
         handle: product.handle,
         title: product.title,
         image: v.image || getProductPrimaryImage(product),
-        priceCAD: v.price,
+        priceINR: v.price,
         isTBD: Boolean(product.priceTBD || v.price === 0),
         qty: cfg.qty,
         meta: `${product.optionLabel}: ${v.label}`,
@@ -1860,7 +1857,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
         handle: a.handle,
         title: a.title,
         image: v.image || getProductPrimaryImage(a),
-        priceCAD: v.price,
+        priceINR: v.price,
         isTBD: Boolean(a.priceTBD || v.price === 0),
         qty: 1,
         meta: `${a.optionLabel}: ${v.label}`,

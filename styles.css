@@ -929,3 +929,5 @@ h1, h2, h3, h4, p { margin: 0; }
   .qty-stepper { width: 100%; justify-content: space-between; }
   .announcement-bar { font-size: 9.5px; letter-spacing: 0.08em; }
 }
+
+.pc-ship-note { font-size: 11px; color: var(--muted); margin-top: 6px; font-weight: 500; }

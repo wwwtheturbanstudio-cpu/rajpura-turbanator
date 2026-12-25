@@ -1,14 +1,14 @@
 // =========================================================================
-// TURBAN STUDIO — Curated Product Catalog (17 Active Products · Worldwide Order)
+// THE TURBAN STUDIO — Curated Product Catalog (15 Active Products · INR Base Prices + ₹50–₹100 Shipping)
 // Owner: Nishan Singh Lubana | +91 9888565571 | www.theturbanstudio@gmail.com
 // Categories:
 //   - Dastaar Gift Boxes & Combo with Accessories (3): Foundation, Essential, Duo
 //   - Dastaar / Turban & Fifty (2): Single Turban, Turban Fifty (16 shades)
 //   - Baaj / Salai (3): Simple Baaj / Salai, Royal Engraved, Round Head
 //   - Beard Brushes (2)
-//   - Wooden Combs / Kanga (4) — includes Natural Sandalwood Hair Comb (no leather case)
-//   - Pagg Pins (3)
-// Removed: EasyFit Base, AK-47 Baaj, Sandalwood Comb with Leather Case, Designer_Turban.png
+//   - Wooden Combs / Kanga (3) — Small Sandalwood Comb (Kanga) removed
+//   - Pagg Pins (2) — 1000 pcs pack removed
+// Removed: EasyFit Base, AK-47 Baaj, Sandalwood Comb with Leather Case, Small Sandalwood Comb (Kanga), 1000 pcs Pagg Pins
 // =========================================================================
 
 export const BRAND = {
@@ -26,14 +26,15 @@ export const BRAND = {
   hours: "Monday–Sunday, 9:00 AM – 8:00 PM IST",
   location: "Rajpura, Punjab, India",
   shippingRegion: "Worldwide Order",
-  freeShippingThresholdCAD: 80, // ~₹4,960 INR display threshold
+  shippingMinINR: 50,
+  shippingMaxINR: 100,
+  shippingNote: "Shipping charges ₹50–₹100 vary by city / location",
   currencies: {
-    INR: { code: "INR", symbol: "₹", label: "INR ₹ (Rupees)", rateFromCAD: 62, decimals: 0 },
-    CAD: { code: "CAD", symbol: "CA$", label: "CAD $", rateFromCAD: 1, decimals: 2 },
-    USD: { code: "USD", symbol: "$", label: "USD $", rateFromCAD: 0.72, decimals: 2 },
-    EUR: { code: "EUR", symbol: "€", label: "EUR €", rateFromCAD: 0.66, decimals: 2 },
+    INR: { code: "INR", symbol: "₹", label: "INR ₹ (Rupees)", rateFromINR: 1, decimals: 0 },
+    CAD: { code: "CAD", symbol: "CA$", label: "CAD $", rateFromINR: 0.01613, decimals: 2 },
+    USD: { code: "USD", symbol: "$", label: "USD $", rateFromINR: 0.01163, decimals: 2 },
+    EUR: { code: "EUR", symbol: "€", label: "EUR €", rateFromINR: 0.01064, decimals: 2 },
   },
-  cadToUsdRate: 0.72,
   socials: {
     instagram: "https://www.instagram.com/rajpura_turbanator/",
     instagramHandle: "@rajpura_turbanator",
@@ -68,7 +69,7 @@ export const BRAND = {
 };
 
 export const ANNOUNCEMENTS = [
-  "SAT SRI AKAL, SARDAR JI — WORLDWIDE ORDER · VIEW PRICES IN INR, CAD, USD & EUR",
+  "SAT SRI AKAL, SARDAR JI — WORLDWIDE ORDER · SHIPPING ₹50–₹100 (VARIES BY CITY / LOCATION)",
   "FOR ANY QUERY OR CUSTOM SHADE — WHATSAPP OR MESSAGE NISHAN SINGH LUBANA AT +91 9888565571",
   "WEDDING & OCCASION TURBAN TYING BOOKINGS (PUNJAB, INDIA & DUBAI) — CALL +91 9888565571 ONLY",
   "ORDER, PAYMENT OR TECHNICAL ISSUE? EMAIL WWW.THETURBANSTUDIO@GMAIL.COM",
@@ -76,19 +77,19 @@ export const ANNOUNCEMENTS = [
 
 // 13 official turban shades — names & hex swatches sampled directly from each turban photo
 export const TURBAN_COLORS = [
-  { id: "cream", name: "Cream", label: "Cream (Top-selling)", hex: "#E8D9BF", badge: "Top-selling", foundationBase4m: 76.99 },
-  { id: "dusty-taupe", name: "Dusty Taupe", label: "Dusty Taupe (New)", hex: "#8D7C74", badge: "New", foundationBase4m: 76.99 },
-  { id: "rose-gold", name: "Rose Gold", label: "Rose Gold (New)", hex: "#DDAC9D", badge: "New", foundationBase4m: 66.99 },
-  { id: "orchid", name: "Orchid", label: "Orchid (New)", hex: "#B06AAE", badge: "New", foundationBase4m: 66.99 },
-  { id: "pink", name: "Light Pink", label: "Light Pink (Top-selling)", hex: "#FDCDDF", badge: "Top-selling", foundationBase4m: 76.99 },
-  { id: "olive-green", name: "Olive Green", label: "Olive Green", hex: "#918E70", badge: null, foundationBase4m: 66.99 },
-  { id: "rust", name: "Rust", label: "Rust", hex: "#B45315", badge: null, foundationBase4m: 66.99 },
-  { id: "black", name: "Black", label: "Black", hex: "#252324", badge: null, foundationBase4m: 66.99 },
-  { id: "charcoal-grey", name: "Grey", label: "Grey", hex: "#736F6E", badge: null, foundationBase4m: 66.99 },
-  { id: "maroon", name: "Maroon", label: "Maroon (Top-selling)", hex: "#5E1214", badge: "Top-selling", foundationBase4m: 66.99 },
-  { id: "navy-blue", name: "Navy Blue", label: "Navy Blue", hex: "#1C284E", badge: null, foundationBase4m: 66.99 },
-  { id: "deep-teal", name: "Deep Teal", label: "Deep Teal", hex: "#053241", badge: null, foundationBase4m: 66.99 },
-  { id: "dark-brown", name: "Brown", label: "Brown (Top-selling)", hex: "#2F1E1B", badge: "Top-selling", foundationBase4m: 66.99 },
+  { id: "cream", name: "Cream", label: "Cream (Top-selling)", hex: "#E8D9BF", badge: "Top-selling" },
+  { id: "dusty-taupe", name: "Dusty Taupe", label: "Dusty Taupe (New)", hex: "#8D7C74", badge: "New" },
+  { id: "rose-gold", name: "Rose Gold", label: "Rose Gold (New)", hex: "#DDAC9D", badge: "New" },
+  { id: "orchid", name: "Orchid", label: "Orchid (New)", hex: "#B06AAE", badge: "New" },
+  { id: "pink", name: "Light Pink", label: "Light Pink (Top-selling)", hex: "#FDCDDF", badge: "Top-selling" },
+  { id: "olive-green", name: "Olive Green", label: "Olive Green", hex: "#918E70", badge: null },
+  { id: "rust", name: "Rust", label: "Rust", hex: "#B45315", badge: null },
+  { id: "black", name: "Black", label: "Black", hex: "#252324", badge: null },
+  { id: "charcoal-grey", name: "Grey", label: "Grey", hex: "#736F6E", badge: null },
+  { id: "maroon", name: "Maroon", label: "Maroon (Top-selling)", hex: "#5E1214", badge: "Top-selling" },
+  { id: "navy-blue", name: "Navy Blue", label: "Navy Blue", hex: "#1C284E", badge: null },
+  { id: "deep-teal", name: "Deep Teal", label: "Deep Teal", hex: "#053241", badge: null },
+  { id: "dark-brown", name: "Brown", label: "Brown (Top-selling)", hex: "#2F1E1B", badge: "Top-selling" },
 ];
 
 // Clean unbranded studio Fifty colors (Black & White labeled Common!)
@@ -161,7 +162,7 @@ export const CATEGORIES = [
     name: "Dastaar / Turban & Fifty",
     shortName: "Turban & Fifty",
     count: 2,
-    tagline: "Single Turban in all 13 shades & Turban Fifty in 16 clean colors.",
+    tagline: "Single Turban (₹1,800) & Turban Fifty (₹120) in 16 clean shades.",
     image: "./single-turban-box.jpg",
   },
   {
@@ -169,7 +170,7 @@ export const CATEGORIES = [
     name: "Baaj / Salai",
     shortName: "Baaj / Salai",
     count: 3,
-    tagline: "Simple steel, Royal Engraved & Round Head styling tools.",
+    tagline: "Simple (₹450), Royal Engraved (₹400) & Round Head (₹400).",
     image: "./simple-baaj.jpg",
     isSensitive: true,
   },
@@ -186,7 +187,7 @@ export const CATEGORIES = [
     id: "wooden-combs",
     name: "Wooden Combs / Kanga",
     shortName: "Combs / Kanga",
-    count: 4,
+    count: 3,
     tagline: "Natural sandalwood, anti-static bamboo & Five Ks wooden Kangas.",
     image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S27a461d672454bb997f416afad0554e07_4c4b7d84-cbad-4a4e-bc1d-dbf3aa7dcaeb.webp?v=1769797380",
     isSensitive: true,
@@ -195,7 +196,7 @@ export const CATEGORIES = [
     id: "pagg-pins",
     name: "Pagg Pins",
     shortName: "Pagg Pins",
-    count: 3,
+    count: 2,
     tagline: "Rust-resistant stainless steel & extra-strong T-pins.",
     image: "https://tdotturbans.com/cdn/shop/files/pagg_pins.png?v=1769607581&width=1500",
     isSensitive: true,
@@ -216,9 +217,8 @@ export const PRODUCTS = [
     badge: "Bestseller",
     rating: 5.0,
     reviewCount: 35,
-    priceMin: 66.99,
-    priceMax: 90.49,
-    compareAtBase: 86.99,
+    priceMin: 2000,
+    priceMax: 2000,
     defaultColor: "cream",
     defaultLength: 6.5,
     lengths: [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5],
@@ -266,10 +266,8 @@ export const PRODUCTS = [
     badge: "Combo Deal",
     rating: 5.0,
     reviewCount: 23,
-    basePrice5m: 155.99,
-    compareAt5m: 189.99,
-    priceMin: 155.99,
-    priceMax: 166.49,
+    priceMin: 2500,
+    priceMax: 2500,
     defaultColor: "cream",
     defaultLength: 6.5,
     lengths: [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5],
@@ -320,10 +318,8 @@ export const PRODUCTS = [
     badge: "Duo Combo",
     rating: 5.0,
     reviewCount: 2,
-    basePrice5m: 155.99,
-    compareAt5m: 189.99,
-    priceMin: 155.99,
-    priceMax: 166.49,
+    priceMin: 3000,
+    priceMax: 3000,
     defaultColor: "cream",
     defaultColor2: "navy-blue",
     defaultLength: 6.5,
@@ -372,17 +368,17 @@ export const PRODUCTS = [
     featuredRank: 4,
     type: "gift-box-single-tbd",
     enable3D: false,
-    priceTBD: true,
+    priceTBD: false,
     badge: "Request Any Shade",
     rating: null,
     reviewCount: 0,
-    priceMin: 0,
-    priceMax: 0,
+    priceMin: 1800,
+    priceMax: 1800,
     defaultColor: "maroon",
     defaultLength: 6.5,
     lengths: [4, 4.5, 5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5],
     baajChoices: null,
-    shortDesc: "One signature double-washed, double-stitched turban available in all 13 house colors — or write any custom color you want and send it directly to Nishan Singh Lubana (+91 9888565571) on WhatsApp/SMS to chat and confirm pricing.",
+    shortDesc: "One signature double-washed, double-stitched turban available in all 13 house colors — or write any custom color you want and send it directly to Nishan Singh Lubana (+91 9888565571) on WhatsApp/SMS to chat directly (+ ₹50–₹100 shipping varying by city / location).",
     included: [
       "1× Premium Double-Washed, Double-Stitched Turban (Full Voile or Rubia Voile)",
       "1× Choice of 13 House Shades or Write-In Color Request",
@@ -421,28 +417,28 @@ export const PRODUCTS = [
     featuredRank: 5,
     type: "fifty",
     enable3D: true,
-    priceTBD: true,
+    priceTBD: false,
     badge: "16 Colors",
     rating: null,
     reviewCount: 0,
-    priceMin: 0,
-    priceMax: 0,
+    priceMin: 120,
+    priceMax: 120,
     optionLabel: "Fifty Color",
     defaultColor: "black-common",
     variants: FIFTY_COLORS.map((f) => ({
       id: f.id,
       label: f.name,
       hex: f.hex,
-      price: 0,
+      price: 120,
       image: f.image,
       isCommon: Boolean(f.isCommon),
     })),
-    shortDesc: "Breathable cotton pleated Fifty designed to keep your forehead neat, absorb sweat, and contrast crisply beneath any Dastaar. Choose Black (Common), White (Common), or match any of our 14 rich color shades — message +91 9888565571 for pricing & bulk packs.",
+    shortDesc: "Breathable cotton pleated Fifty designed to keep your forehead neat, absorb sweat, and contrast crisply beneath any Dastaar. Choose Black (Common), White (Common), or match any of our 14 rich color shades — ₹120 each (+ ₹50–₹100 shipping varying by city / location). Message +91 9888565571 for bulk packs.",
     specs: [
       "Black (Common) & White (Common) always stocked",
       "14 additional color-matched Fifty shades",
       "Soft breathable cotton weave with neat stitched pleats",
-      "Worldwide Order · Message on WhatsApp for pricing",
+      "₹120 + ₹50–₹100 shipping (varies by city / location)",
     ],
     images: FIFTY_COLORS.map((f) => f.image),
   },
@@ -457,16 +453,16 @@ export const PRODUCTS = [
     featuredRank: 6,
     type: "standard",
     enable3D: true,
-    priceTBD: true,
+    priceTBD: false,
     primaryImage: "./simple-baaj.jpg",
     badge: "New",
     rating: null,
     reviewCount: 0,
-    priceMin: 0,
-    priceMax: 0,
+    priceMin: 450,
+    priceMax: 450,
     optionLabel: "Finish",
     variants: [
-      { id: "steel", label: "Classic Stainless Steel", price: 0, image: "./simple-baaj.jpg" },
+      { id: "steel", label: "Classic Stainless Steel", price: 450, image: "./simple-baaj.jpg" },
     ],
     shortDesc: "Minimalist, durable stainless steel Simple Baaj / Salai with a smooth bent-loop end for effortless everyday pleat setting and clean tucking beneath your Dastaar.",
     specs: [
@@ -488,15 +484,14 @@ export const PRODUCTS = [
     type: "standard",
     enable3D: true,
     primaryImage: "./baaj-royal-clean.jpg",
-    badge: "50% Off",
+    badge: "Popular",
     rating: null,
     reviewCount: 0,
-    priceMin: 9.99,
-    priceMax: 9.99,
-    compareAtBase: 19.99,
+    priceMin: 400,
+    priceMax: 400,
     optionLabel: "Finish",
     variants: [
-      { id: "gold", label: "Royal Gold Handle · 17 cm", price: 9.99, compareAt: 19.99, image: "./baaj-royal-clean.jpg" },
+      { id: "gold", label: "Royal Gold Handle · 17 cm", price: 400, image: "./baaj-royal-clean.jpg" },
     ],
     shortDesc: "Intricately engraved royal gold grip on a gleaming 17 cm polished steel shaft crafted for crisp pagg folds and discreet daily tucking.",
     specs: [
@@ -519,15 +514,14 @@ export const PRODUCTS = [
     type: "standard",
     enable3D: true,
     primaryImage: "./baaj-round-clean.jpg",
-    badge: "Sale",
+    badge: "Classic",
     rating: null,
     reviewCount: 0,
-    priceMin: 9.99,
-    priceMax: 9.99,
-    compareAtBase: 12.99,
+    priceMin: 400,
+    priceMax: 400,
     optionLabel: "Finish",
     variants: [
-      { id: "classic", label: "Classic Smooth Gold · 17 cm", price: 9.99, compareAt: 12.99, image: "./baaj-round-clean.jpg" },
+      { id: "classic", label: "Classic Smooth Gold · 17 cm", price: 400, image: "./baaj-round-clean.jpg" },
     ],
     shortDesc: "Understated minimalist craftsmanship. Smooth golden round finial on a sleek 17 cm steel rod for effortless thumb control while setting crisp larhs.",
     specs: [
@@ -556,11 +550,11 @@ export const PRODUCTS = [
     badge: "Gift Ready",
     rating: null,
     reviewCount: 0,
-    priceMin: 29.99,
-    priceMax: 29.99,
+    priceMin: 550,
+    priceMax: 550,
     optionLabel: "Wood Finish",
     variants: [
-      { id: "bamboo", label: "Natural Bamboo Wood", hex: "#B98A4E", price: 29.99, image: "./brush-bamboo-clean.jpg" },
+      { id: "bamboo", label: "Natural Bamboo Wood", hex: "#B98A4E", price: 550, image: "./brush-bamboo-clean.jpg" },
     ],
     shortDesc: "Tame, shape, and nourish your daari with natural medium-firm boar bristles set in sustainably finished natural bamboo wood.",
     specs: [
@@ -585,12 +579,12 @@ export const PRODUCTS = [
     badge: null,
     rating: null,
     reviewCount: 0,
-    priceMin: 29.99,
-    priceMax: 29.99,
+    priceMin: 450,
+    priceMax: 450,
     optionLabel: "Wood Finish",
     variants: [
-      { id: "black", label: "Matte Black", hex: "#202020", price: 29.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/black_brush.png?v=1769870023" },
-      { id: "natural", label: "Natural Walnut", hex: "#9E734E", price: 29.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/Natural_color.png?v=1769870023" },
+      { id: "black", label: "Matte Black", hex: "#202020", price: 450, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/black_brush.png?v=1769870023" },
+      { id: "natural", label: "Natural Walnut", hex: "#9E734E", price: 450, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/Natural_color.png?v=1769870023" },
     ],
     shortDesc: "Sculpted with an ergonomic curved arch that hugs the jawline for deeper, cleaner strokes. Built from solid wood and densely packed natural medium-firm boar bristles.",
     specs: [
@@ -607,7 +601,7 @@ export const PRODUCTS = [
     ],
   },
 
-  // ===================== E. WOODEN COMBS / KANGA (4) =====================
+  // ===================== E. WOODEN COMBS / KANGA (3) =====================
   {
     id: "natural-sandalwood-hair-combs-1",
     handle: "natural-sandalwood-hair-combs-1",
@@ -620,11 +614,11 @@ export const PRODUCTS = [
     badge: null,
     rating: null,
     reviewCount: 0,
-    priceMin: 34.99,
-    priceMax: 34.99,
+    priceMin: 400,
+    priceMax: 400,
     optionLabel: "Wood Tone",
     variants: [
-      { id: "dark-brown", label: "Dark Sandalwood", hex: "#4D3326", price: 34.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S27a461d672454bb997f416afad0554e07_4c4b7d84-cbad-4a4e-bc1d-dbf3aa7dcaeb.webp?v=1769797380" },
+      { id: "dark-brown", label: "Dark Sandalwood", hex: "#4D3326", price: 400, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S27a461d672454bb997f416afad0554e07_4c4b7d84-cbad-4a4e-bc1d-dbf3aa7dcaeb.webp?v=1769797380" },
     ],
     shortDesc: "Hand-finished natural sandalwood comb with smoothly rounded anti-pulling teeth. Gently detangles long kesh and stimulates scalp circulation while naturally reducing static.",
     specs: [
@@ -639,10 +633,10 @@ export const PRODUCTS = [
     ],
   },
   {
-    id: "small-sandalwood-comb-kanga",
-    handle: "small-sandalwood-comb-kanga",
-    title: "Small Sandalwood Comb (Kanga)",
-    subtitle: "Thick Black Sandalwood Narrow-Tooth Pocket Kanga",
+    id: "sikh_kanga_wooden_comb",
+    handle: "sikh_kanga_wooden_comb",
+    title: "Traditional Sikh Kanga – Wooden Comb",
+    subtitle: "Authentic Everyday Five Ks Wooden Kanga (9 × 5 cm)",
     category: "wooden-combs",
     featuredRank: 12,
     type: "standard",
@@ -650,41 +644,11 @@ export const PRODUCTS = [
     badge: null,
     rating: null,
     reviewCount: 0,
-    priceMin: 24.99,
-    priceMax: 24.99,
-    optionLabel: "Size",
-    variants: [
-      { id: "10cm", label: "10 × 5.8 × 1.3 cm", price: 24.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/Sa3749605bd3646cca848a72eb8da7b71v.webp?v=1769797031" },
-    ],
-    shortDesc: "Heirloom-weight thick black sandalwood Kanga carved with precision narrow teeth. Built to sit securely inside your dastaar or travel pouch while keeping kesh clean and polished.",
-    specs: [
-      "Dimensions: 10 × 5.8 × 1.3 cm sturdy thick-cut body",
-      "Carved from dense natural black sandalwood",
-      "Precision narrow teeth for neat grooming & finishing",
-    ],
-    images: [
-      "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/Sa3749605bd3646cca848a72eb8da7b71v.webp?v=1769797031",
-      "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S400f9696fdc648e982c038a77dba0c861.webp?v=1769797031",
-      "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S2f0a03a5071741f28f69bd350537e7ffN.webp?v=1769797031",
-    ],
-  },
-  {
-    id: "sikh_kanga_wooden_comb",
-    handle: "sikh_kanga_wooden_comb",
-    title: "Traditional Sikh Kanga – Wooden Comb",
-    subtitle: "Authentic Everyday Five Ks Wooden Kanga (9 × 5 cm)",
-    category: "wooden-combs",
-    featuredRank: 13,
-    type: "standard",
-    enable3D: true,
-    badge: null,
-    rating: null,
-    reviewCount: 0,
-    priceMin: 19.99,
-    priceMax: 19.99,
+    priceMin: 300,
+    priceMax: 300,
     optionLabel: "Finish",
     variants: [
-      { id: "natural", label: "Natural Wood", hex: "#B98F60", price: 19.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S6e1721d8da2346678774da56700ff15be.webp?v=1769836907" },
+      { id: "natural", label: "Natural Wood", hex: "#B98F60", price: 300, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S6e1721d8da2346678774da56700ff15be.webp?v=1769836907" },
     ],
     shortDesc: "Honoring the timeless Sikh tradition of the Five Ks. A lightweight, smoothly sanded wooden Kanga shaped to nest comfortably within your joora beneath any dastaar style.",
     specs: [
@@ -705,20 +669,20 @@ export const PRODUCTS = [
     title: "Natural Bamboo Wood Comb",
     subtitle: "Four Everyday Anti-Static Bamboo Silhouettes",
     category: "wooden-combs",
-    featuredRank: 14,
+    featuredRank: 13,
     type: "standard",
     enable3D: true,
     badge: null,
     rating: null,
     reviewCount: 0,
-    priceMin: 15.99,
-    priceMax: 19.99,
+    priceMin: 450,
+    priceMax: 450,
     optionLabel: "Comb Style",
     variants: [
-      { id: "curved-fine", label: "Curved Fine-Tooth Bamboo", price: 19.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/1_d43abdbf-50fe-4f58-86a2-6eb78b2da90c.png?v=1769835056" },
-      { id: "tail", label: "Tail Bamboo Comb", price: 19.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/2_19df6e1d-3433-4a7f-8043-5180ebb9732e.png?v=1769835056" },
-      { id: "handle-grip", label: "Handle Grip Bamboo", price: 15.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/4.png?v=1769835056" },
-      { id: "wide-tooth", label: "Wide-Tooth Bamboo", price: 19.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/3_eb92c857-615c-4a07-bb63-884a30534c84.png?v=1769835056" },
+      { id: "curved-fine", label: "Curved Fine-Tooth Bamboo", price: 450, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/1_d43abdbf-50fe-4f58-86a2-6eb78b2da90c.png?v=1769835056" },
+      { id: "tail", label: "Tail Bamboo Comb", price: 450, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/2_19df6e1d-3433-4a7f-8043-5180ebb9732e.png?v=1769835056" },
+      { id: "handle-grip", label: "Handle Grip Bamboo", price: 450, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/4.png?v=1769835056" },
+      { id: "wide-tooth", label: "Wide-Tooth Bamboo", price: 450, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/3_eb92c857-615c-4a07-bb63-884a30534c84.png?v=1769835056" },
     ],
     shortDesc: "Smooth, sustainable natural bamboo crafted to glide effortlessly through hair and daari without generating static or breakage.",
     specs: [
@@ -734,25 +698,25 @@ export const PRODUCTS = [
     ],
   },
 
-  // ===================== F. PAGG PINS (3) =====================
+  // ===================== F. PAGG PINS (2) =====================
   {
     id: "120pcs-t-pins",
     handle: "120pcs-t-pins",
     title: "T-Shape Pagg Pins – Extra Strong Hold",
     subtitle: "120 pcs Heavy-Duty Organizer Box for Larhs & Luppi",
     category: "pagg-pins",
-    featuredRank: 15,
+    featuredRank: 14,
     type: "standard",
     enable3D: true,
     badge: "Extra Hold",
     rating: null,
     reviewCount: 0,
-    priceMin: 19.99,
-    priceMax: 24.99,
+    priceMin: 200,
+    priceMax: 200,
     optionLabel: "Pin Length",
     variants: [
-      { id: "27mm", label: "27 mm (1.06 in)", price: 19.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S058b002c955c44d08dc6480709df548dF_jpg.webp?v=1769833414" },
-      { id: "38mm", label: "38 mm (1.50 in)", price: 24.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/Sd77cac7d919c42449d8d843288a7be72S_jpg.webp?v=1769833414" },
+      { id: "27mm", label: "27 mm (1.06 in)", price: 200, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S058b002c955c44d08dc6480709df548dF_jpg.webp?v=1769833414" },
+      { id: "38mm", label: "38 mm (1.50 in)", price: 200, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/Sd77cac7d919c42449d8d843288a7be72S_jpg.webp?v=1769833414" },
     ],
     shortDesc: "Lock your front larhs, back layers, and luppi in place all day — through weddings, bhangra, and wind. 120 thick-gauge stainless steel T-head pins in a clear organizer.",
     specs: [
@@ -773,17 +737,17 @@ export const PRODUCTS = [
     title: "300 pcs Stainless Steel Pagg Pins (35mm)",
     subtitle: "Rust-Resistant Daily Essential Storage Box",
     category: "pagg-pins",
-    featuredRank: 16,
+    featuredRank: 15,
     type: "standard",
     enable3D: true,
     badge: null,
     rating: null,
     reviewCount: 0,
-    priceMin: 15.99,
-    priceMax: 15.99,
+    priceMin: 150,
+    priceMax: 150,
     optionLabel: "Size & Finish",
     variants: [
-      { id: "35mm-silver", label: "35 mm · Silver (300 pcs)", price: 15.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S814e184ace474e41ad5ed819f9599c5cW.webp?v=1769799785" },
+      { id: "35mm-silver", label: "35 mm · Silver (300 pcs)", price: 150, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S814e184ace474e41ad5ed819f9599c5cW.webp?v=1769799785" },
     ],
     shortDesc: "The ideal everyday supply box. 300 fine-point 35mm rust-resistant stainless steel pins packed in a compact lidded case for clean vanity or travel storage.",
     specs: [
@@ -795,37 +759,6 @@ export const PRODUCTS = [
       "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S814e184ace474e41ad5ed819f9599c5cW.webp?v=1769799785",
       "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S1e46875e36874613a3046c224a2731893.webp?v=1769832621",
       "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S59151f4ebe874b15a64527a78f388405A_jpg.webp?v=1769832621",
-    ],
-  },
-  {
-    id: "1000pcs-26-35mm-stainless-steel-pagg-pins",
-    handle: "1000pcs-26-35mm-stainless-steel-pagg-pins",
-    title: "1000 pcs Stainless Steel Pagg Pins",
-    subtitle: "Value Vault Box · Choice of 26mm or 35mm",
-    category: "pagg-pins",
-    featuredRank: 17,
-    type: "standard",
-    enable3D: true,
-    badge: "Best Value",
-    rating: null,
-    reviewCount: 0,
-    priceMin: 19.99,
-    priceMax: 24.99,
-    optionLabel: "Pin Length",
-    variants: [
-      { id: "26mm", label: "26 mm (1.0 in)", price: 19.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S77d6a9ef31414fa4bea7828ecd7adbe4o.webp?v=1769799663" },
-      { id: "35mm", label: "35 mm (1.37 in)", price: 24.99, image: "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S543c7e3b561e4c72be6c354fe8bf5e16H.webp?v=1769799663" },
-    ],
-    shortDesc: "Stock up for the year — or share across the whole family. 1,000 precision-ground stainless steel turban pins in discreet 26mm or long-hold 35mm length, neatly boxed.",
-    specs: [
-      "1,000 silver stainless steel pins in rigid plastic organizer box",
-      "26mm (1 in) for tight fine larhs · 35mm (1.37 in) for extra reach",
-      "Rust-resistant finish built to last through humid weather",
-    ],
-    images: [
-      "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S543c7e3b561e4c72be6c354fe8bf5e16H.webp?v=1769799663",
-      "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/S77d6a9ef31414fa4bea7828ecd7adbe4o.webp?v=1769799663",
-      "https://cdn.shopify.com/s/files/1/0808/9835/9538/files/Sda5f58ad97e64e8ba2d0acd32df7405cw.webp?v=1769799663",
     ],
   },
 ];
@@ -924,7 +857,7 @@ export const POLICIES = {
     sections: [
       { h: "Worldwide Order Delivery", p: "The Turban Studio accepts worldwide orders dispatched from Rajpura, Punjab, India. For wedding & occasion turban-tying bookings, Nishan Singh Lubana travels all over Punjab, India, and international destinations like Dubai (call +91 9888565571 only)." },
       { h: "Processing & Dispatch", p: "Orders are handcrafted, personalized, and dispatched from Rajpura, Punjab within 2–3 business days (excluding public holidays)." },
-      { h: "Delivery Time & Tracking", p: "Standard delivery takes 3–5 days within Punjab & North India, 5–9 business days across India, and varies by destination for worldwide orders. Free shipping applies on qualifying combo orders." },
+      { h: "Delivery Time & Tracking", p: "Standard delivery takes 3–5 days within Punjab & North India, 5–9 business days across India, and varies by destination for worldwide orders. Shipping charges are ₹50–₹100 depending on your city / location." },
       { h: "Need Help With an Order?", p: "Message Nishan Singh Lubana on WhatsApp/SMS at +91 9888565571 or email any order, transaction, or technical issue to www.theturbanstudio@gmail.com." },
     ],
   },
@@ -962,7 +895,7 @@ export const POLICIES = {
     title: "Terms of Service",
     updated: "Last updated 2026",
     sections: [
-      { h: "Multi-Currency Display & Availability", p: "We accept worldwide orders fulfilled from Rajpura, Punjab, India. Prices can be viewed in INR (₹), CAD ($), USD ($), or EUR (€) as approximate converted estimates. Single Turban, Turban Fifty, and Simple Baaj / Salai pricing is confirmed directly on WhatsApp (+91 9888565571)." },
+      { h: "Multi-Currency Display & Availability", p: "We accept worldwide orders fulfilled from Rajpura, Punjab, India. Prices can be viewed in INR (₹), CAD ($), USD ($), or EUR (€) as approximate converted estimates. All product prices exclude shipping charges of ₹50–₹100 (varies by city / location). Custom shade orders can be confirmed on WhatsApp (+91 9888565571)." },
       { h: "Custom Box Messages", p: "Please double-check spelling and capitalization before submitting personalized gift box notes. Inscriptions are printed exactly as entered." },
     ],
   },
@@ -973,6 +906,9 @@ export const FAQS = [
     q: "When can I get a refund on a turban or gift box?",
     a: "Refunds are accepted ONLY if the color is incorrect, there is a mistake in your order, or you received the wrong item — and the turban must NOT be washed. Washed items are not eligible for refund.",
   },
+  {
+    q: "How much are shipping charges?",
+    a: "Shipping charges are ₹50–₹100 depending on your city or location. For international worldwide orders, final shipping is confirmed on WhatsApp (+91 9888565571)." },
   {
     q: "Do you accept worldwide orders?",
     a: "Yes — we accept worldwide orders dispatched from Rajpura, Punjab, India. However, for wedding & occasion turban-tying bookings, Nishan Singh Lubana travels across Punjab, India, and internationally including Dubai — call +91 9888565571 only.",
@@ -988,42 +924,17 @@ export const FAQS = [
 ];
 
 export function computeGiftBoxPrice(product, config) {
-  if (product.priceTBD) {
-    return { price: 0, compareAt: null, base: 0, lengthAdd: 0, savings: 0, isTBD: true };
-  }
-  const length = Number(config.length || 6.5);
-  const stepsFromBase = (baseLen) => Math.max(0, (length - baseLen) / 0.5);
-
-  if (product.type === "gift-box-single") {
-    const colorObj = TURBAN_COLORS.find((c) => c.id === config.color) || TURBAN_COLORS[0];
-    const base4m = colorObj.foundationBase4m;
-    const lengthAdd = stepsFromBase(4) * 1.5;
-    const price = +(base4m + lengthAdd).toFixed(2);
-    const compareAt = +(86.99 + lengthAdd).toFixed(2);
-    return {
-      price,
-      compareAt,
-      base: base4m,
-      lengthAdd: +lengthAdd.toFixed(2),
-      savings: +(compareAt - price).toFixed(2),
-    };
-  }
-
-  if (product.type === "gift-box-essential" || product.type === "gift-box-duo") {
-    const base5m = product.basePrice5m;
-    const lengthAdd = stepsFromBase(5) * 1.5;
-    const price = +(base5m + lengthAdd).toFixed(2);
-    const compareAt = +(product.compareAt5m + lengthAdd).toFixed(2);
-    return {
-      price,
-      compareAt,
-      base: base5m,
-      lengthAdd: +lengthAdd.toFixed(2),
-      savings: +(compareAt - price).toFixed(2),
-    };
-  }
-
-  return { price: product.priceMin, compareAt: product.compareAtBase || null, savings: 0 };
+  const price = Number(product.priceMin || 0);
+  return {
+    price,
+    compareAt: null,
+    base: price,
+    lengthAdd: 0,
+    savings: 0,
+    shippingMin: BRAND.shippingMinINR,
+    shippingMax: BRAND.shippingMaxINR,
+    isTBD: false,
+  };
 }
 
 export function getProductByHandle(handle) {
