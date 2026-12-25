@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 325 271" fill="none" role="img" aria-label="The Turban Studio logo">
+  <defs>
+    <linearGradient id="tlGold" x1="24" y1="12" x2="300" y2="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7e8c3"/>
+      <stop offset="46%" stop-color="#d4b068"/>
+      <stop offset="100%" stop-color="#a2772c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Exact Outer Silhouette traced 1:1 from the reference drawing -->
+  <path
+    d="M65 247 L31 184 C11 142 18 89 65 57 C112 28 175 18 250 10 L300 105 C318 148 302 198 255 248 L175 123 L152 123 Z"
+    fill="url(#tlGold)"
+    stroke="url(#tlGold)"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+
+  <!-- Clean Dark Vector Cut-Lines matching the exact drawing folds & fan pleats -->
+  <!-- Main left rounded crown inner curve dividing dome from lower left larhs -->
+  <path d="M36 188 L194 21" stroke="#141210" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Diagonal sweeping center wrap border -->
+  <path d="M150 123 L206 18" stroke="#141210" stroke-width="6.5" stroke-linecap="round"/>
+
+  <!-- Crisp parallel left-side turban fold lines (exact angle of drawing) -->
+  <path d="M48 208 L188 53" stroke="#141210" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M58 225 L178 86" stroke="#141210" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M108 122 C136 86 164 53 191 25" stroke="#141210" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Horizontal center pinch notch separating top-right panel -->
+  <path d="M174 88 C206 58 242 46 278 49" stroke="#141210" stroke-width="5.5" stroke-linecap="round"/>
+
+  <!-- Inner flat base bridge at center forehead peak -->
+  <path d="M152 119 L174 119" stroke="#141210" stroke-width="5" stroke-linecap="round"/>
+
+  <!-- Exact Right Fanning Pleats radiating from center wrap pinch -->
+  <path d="M180 76 C214 66 252 63 287 69" stroke="#141210" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M178 84 C216 79 258 80 296 92" stroke="#141210" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M176 92 C218 93 262 100 303 118" stroke="#141210" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M175 99 C217 107 262 121 304 146" stroke="#141210" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M174 106 C214 122 256 144 298 175" stroke="#141210" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M173 112 C210 137 248 166 286 202" stroke="#141210" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M173 118 C206 150 238 184 270 225" stroke="#141210" stroke-width="3.2" stroke-linecap="round"/>
+</svg>
