@@ -18,7 +18,7 @@ import {
 // =========================================================================
 // State & Helpers (Multi-Currency: INR Default, CAD, USD, EUR)
 // =========================================================================
-const STORAGE_CART = "turban_studio_cart_v4";
+const STORAGE_CART = "turban_studio_cart_v5";
 const STORAGE_WISH = "turban_studio_wish_v3";
 const STORAGE_CURR = "turban_studio_curr_v3";
 const STORAGE_FEEDBACK = "turban_studio_feedback_v1";
@@ -328,7 +328,7 @@ function renderSearchResults(query) {
         <img src="${esc(getProductPrimaryImage(p))}" alt="${esc(p.title)}" loading="lazy" />
         <div class="search-result-info">
           <strong>${esc(p.title)}</strong>
-          <span>${p.priceTBD ? "Price on Request" : `${formatMoney(p.priceMin)} (+ ${shippingRangeText()} ship)`}</span>
+          <span>${p.priceTBD ? "Price on Request" : p.noShipping ? formatMoney(p.priceMin) : `${formatMoney(p.priceMin)} (+ ${shippingRangeText()} ship)`}</span>
         </div>
       </a>`
     )
@@ -366,15 +366,22 @@ function renderCartDrawer() {
   const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
   const subtotalINR = getCartSubtotalINR();
   const hasTBD = state.cart.some((i) => i.isTBD);
+  const needsShipping = state.cart.some((i) => !i.isTBD && !i.noShipping);
 
   document.getElementById("cartHeadCount").textContent = `${totalQty} item${totalQty === 1 ? "" : "s"}`;
 
   const meterText = document.getElementById("shippingMeterText");
   const meterFill = document.getElementById("shippingMeterFill");
   meterFill.style.width = state.cart.length ? "100%" : "0%";
-  meterText.textContent = `Shipping charges: ${shippingRangeText()} (varies by city / location) · Worldwide Order`;
-  meterText.classList.remove("unlocked");
-  meterFill.classList.remove("unlocked");
+  if (state.cart.length && !needsShipping) {
+    meterText.textContent = "No extra shipping charges on Baaj / Salai · Worldwide Order";
+    meterText.classList.add("unlocked");
+    meterFill.classList.add("unlocked");
+  } else {
+    meterText.textContent = `Shipping charges: ${shippingRangeText()} (varies by city / location) · Worldwide Order`;
+    meterText.classList.remove("unlocked");
+    meterFill.classList.remove("unlocked");
+  }
 
   if (!state.cart.length) {
     foot.classList.add("hidden");
@@ -413,10 +420,12 @@ function renderCartDrawer() {
       .join("");
 
     document.getElementById("cartSubtotal").textContent = hasTBD && subtotalINR > 0
-      ? `${formatMoney(subtotalINR)} + ${shippingRangeText(true)} ship`
+      ? needsShipping ? `${formatMoney(subtotalINR)} + ${shippingRangeText(true)} ship` : formatMoney(subtotalINR, true)
       : hasTBD
       ? "Quote on Request"
-      : `${formatMoney(subtotalINR)} (+ ${shippingRangeText(true)} ship)`;
+      : needsShipping
+      ? `${formatMoney(subtotalINR)} (+ ${shippingRangeText(true)} ship)`
+      : formatMoney(subtotalINR, true);
 
     body.querySelectorAll("[data-cart-dec]").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -455,7 +464,7 @@ function renderCartDrawer() {
         <img src="${esc(getProductPrimaryImage(candidate))}" alt="${esc(candidate.title)}" style="object-fit:contain;background:#fff;" />
         <div class="upsell-row-info">
           <strong>${esc(candidate.title)}</strong>
-          <span>${formatMoney(upPrice)} (+ ${shippingRangeText()} ship)</span>
+          <span>${candidate.noShipping ? formatMoney(upPrice) : `${formatMoney(upPrice)} (+ ${shippingRangeText()} ship)`}</span>
         </div>
         <button class="btn btn-outline btn-sm" id="cartQuickUpsell">+ Add</button>
       </div>`;
@@ -466,6 +475,7 @@ function renderCartDrawer() {
         title: candidate.title,
         image: getProductPrimaryImage(candidate),
         priceINR: upPrice,
+        noShipping: Boolean(candidate.noShipping),
         qty: 1,
         meta: candidate.variants[0].label,
       });
@@ -512,7 +522,7 @@ function openWishlistModal() {
           <img src="${esc(getProductPrimaryImage(p))}" alt="${esc(p.title)}" style="width:58px;height:58px;object-fit:contain;border-radius:6px;background:#fff;" />
           <div style="flex:1;">
             <strong style="display:block;font-size:14px;">${esc(p.title)}</strong>
-            <span style="font-size:12.5px;color:var(--bronze);font-weight:600;">${p.priceTBD ? "Price on Request" : `${formatMoney(p.priceMin)} (+ ${shippingRangeText()} ship)`}</span>
+            <span style="font-size:12.5px;color:var(--bronze);font-weight:600;">${p.priceTBD ? "Price on Request" : p.noShipping ? formatMoney(p.priceMin) : `${formatMoney(p.priceMin)} (+ ${shippingRangeText()} ship)`}</span>
           </div>
           <a href="#/product/${esc(p.handle)}" class="btn btn-primary btn-sm" onclick="document.getElementById('modalBackdrop').classList.add('hidden')">View</a>
         </div>`).join("")}
@@ -523,8 +533,9 @@ function openWishlistModal() {
 function openCheckoutPreview() {
   const subtotal = getCartSubtotalINR();
   const hasTBD = state.cart.some((i) => i.isTBD);
-  const estLow = subtotal + BRAND.shippingMinINR;
-  const estHigh = subtotal + BRAND.shippingMaxINR;
+  const needsShipping = state.cart.some((i) => !i.isTBD && !i.noShipping);
+  const estLow = needsShipping ? subtotal + BRAND.shippingMinINR : subtotal;
+  const estHigh = needsShipping ? subtotal + BRAND.shippingMaxINR : subtotal;
   const waSummary = encodeURIComponent(
     [
       `Sat Sri Akal ${BRAND.ownerName} (The Turban Studio)!`,
@@ -532,7 +543,9 @@ function openCheckoutPreview() {
       ...state.cart.map((i) => `• ${i.qty}× ${i.title}${i.meta ? ` (${i.meta})` : ""}${i.customMsg ? ` | Box text: "${i.customMsg}"` : ""}`),
       hasTBD
         ? `Total: Quote on Request`
-        : `Items Subtotal: ${formatMoney(subtotal, true)}\nShipping Charges (varies by city / location): ${shippingRangeText(true)}\nEstimated Total: ${formatMoney(estLow)}–${formatMoney(estHigh, true)}`,
+        : needsShipping
+        ? `Items Subtotal: ${formatMoney(subtotal, true)}\nShipping Charges (varies by city / location): ${shippingRangeText(true)}\nEstimated Total: ${formatMoney(estLow)}–${formatMoney(estHigh, true)}`
+        : `Shipping Charges: No extra shipping charges\nEstimated Total: ${formatMoney(subtotal, true)}`,
       `Dhanvaad!`,
     ].join("\n")
   );
@@ -540,7 +553,7 @@ function openCheckoutPreview() {
   openModal(`
     <span class="eyebrow">The Turban Studio · Worldwide Order Inquiry</span>
     <h2 class="display-title" style="font-size:32px;margin:8px 0 8px;">Order Summary</h2>
-    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Send your order directly to <strong>${esc(BRAND.ownerName)} (${esc(BRAND.phone)})</strong> on WhatsApp to confirm payment &amp; exact city shipping charges. For failed transactions or technical issues, email <strong>${esc(BRAND.email)}</strong>.</p>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Send your order directly to <strong>${esc(BRAND.ownerName)} (${esc(BRAND.phone)})</strong> on WhatsApp to confirm payment${needsShipping ? " &amp; exact city shipping charges" : ""}. For failed transactions or technical issues, email <strong>${esc(BRAND.email)}</strong>.</p>
     <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
       ${state.cart.map((i) => `
         <div style="display:flex;justify-content:space-between;gap:12px;font-size:13.5px;">
@@ -557,8 +570,8 @@ function openCheckoutPreview() {
       <strong>${formatMoney(subtotal, true)}</strong>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
-      <span>Shipping Charges (varies by city / location)</span>
-      <strong>${shippingRangeText(true)}</strong>
+      <span>Shipping Charges${needsShipping ? " (varies by city / location)" : ""}</span>
+      <strong>${needsShipping ? shippingRangeText(true) : "None"}</strong>
     </div>
     <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
       <span>Shipping Region</span>
@@ -566,7 +579,7 @@ function openCheckoutPreview() {
     </div>
     <div style="display:flex;justify-content:space-between;font-size:17px;margin-bottom:16px;">
       <strong>Estimated Total</strong>
-      <strong>${hasTBD ? (subtotal > 0 ? `${formatMoney(subtotal, true)} + TBD` : "Quote on Request") : `${formatMoney(estLow)}–${formatMoney(estHigh, true)}`}</strong>
+      <strong>${hasTBD ? (subtotal > 0 ? `${formatMoney(subtotal, true)} + TBD` : "Quote on Request") : needsShipping ? `${formatMoney(estLow)}–${formatMoney(estHigh, true)}` : formatMoney(subtotal, true)}</strong>
     </div>
     <p style="font-size:11.5px;color:var(--sale);margin-bottom:16px;">Refund eligible ONLY if wrong color, order mistake, or wrong item — must NOT be washed.</p>
     <a href="https://wa.me/${esc(BRAND.whatsappNumber)}?text=${waSummary}" target="_blank" rel="noopener" class="btn btn-whatsapp btn-full" style="margin-bottom:10px;">Send Order on WhatsApp (${esc(BRAND.phone)}) &rarr;</a>
@@ -618,7 +631,7 @@ function productCardHTML(p) {
         </a>
         ${
           p.badge
-            ? `<div class="pc-badges"><span class="pc-badge ${p.badge.includes("Save") || p.badge.includes("Sale") || p.badge.includes("Off") ? "pc-badge-sale" : p.badge === "Bestseller" || p.badge === "Request Any Shade" || p.badge === "37 Colors" || p.badge === "Combo Deal" ? "pc-badge-gold" : ""}">${esc(p.badge)}</span></div>`
+            ? `<div class="pc-badges"><span class="pc-badge ${p.badge.includes("Save") || p.badge.includes("Sale") || p.badge.includes("Off") ? "pc-badge-sale" : p.badge === "Bestseller" || p.badge === "Request Any Shade" || p.badge === "18 Colors" || p.badge === "Combo Deal" ? "pc-badge-gold" : ""}">${esc(p.badge)}</span></div>`
             : ""
         }
         <button class="pc-wish ${isSaved ? "active" : ""}" data-wish="${esc(p.handle)}" aria-label="Save ${esc(p.title)}">
@@ -650,7 +663,7 @@ function productCardHTML(p) {
             ${
               p.priceTBD
                 ? `<strong style="color:var(--bronze);font-style:italic;">Price TBD</strong>`
-                : `<strong>${p.priceMin !== p.priceMax ? `From ${formatMoney(p.priceMin)}` : formatMoney(p.priceMin)}</strong><div class="pc-ship-note">+ ${shippingRangeText()} shipping</div>`
+                : `<strong>${p.priceMin !== p.priceMax ? `From ${formatMoney(p.priceMin)}` : formatMoney(p.priceMin)}</strong>${p.noShipping ? "" : `<div class="pc-ship-note">+ ${shippingRangeText()} shipping</div>`}`
             }
           </div>
           <a href="#/product/${esc(p.handle)}" class="pc-cta">${isGiftBox ? "Configure" : isFifty ? "Pick Color" : "View"}</a>
@@ -852,7 +865,7 @@ function renderHome() {
         <div class="hero-copy">
           <span class="eyebrow eyebrow-light">Sat Sri Akal · Rajpura Turbanator · Nishan Singh Lubana</span>
           <h1 class="hero-title">Crowned in tradition, <em>tied in pride.</em></h1>
-          <p class="hero-sub">Official store of <strong>The Turban Studio</strong> (<strong>Rajpura Turbanator · @rajpura_turbanator</strong>) in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 37-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — <strong>Worldwide Order</strong> shipping with prices in INR, CAD, USD &amp; EUR.</p>
+          <p class="hero-sub">Official store of <strong>The Turban Studio</strong> (<strong>Rajpura Turbanator · @rajpura_turbanator</strong>) in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 18-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — <strong>Worldwide Order</strong> shipping with prices in INR, CAD, USD &amp; EUR.</p>
           <div class="hero-actions">
             <a href="#/shop/gift-boxes" class="btn btn-gold">Gift Boxes &amp; Combo</a>
             <a href="#/shop/turban-fifty" class="btn btn-outline-light">Turban &amp; Fifty</a>
@@ -860,7 +873,7 @@ function renderHome() {
           </div>
           <div class="hero-metrics">
             <div class="hero-metric"><strong>${PRODUCTS.length}</strong><span>Curated Products</span></div>
-            <div class="hero-metric"><strong>37</strong><span>Fifty Colors</span></div>
+            <div class="hero-metric"><strong>18</strong><span>Fifty Colors</span></div>
             <div class="hero-metric"><strong>Worldwide</strong><span>Orders</span></div>
           </div>
         </div>
@@ -909,26 +922,30 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- 2. DASTAAR / TURBAN & FIFTY (Single Turban + Turban Fifty 37 Colors) -->
+    <!-- 2. DASTAAR / TURBAN & FIFTY (Single Turban + Turban Fifty 2 Attached Photos) -->
     <section class="section section-cream">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow">New Dedicated Collection</span>
             <h2>Dastaar / <em>Turban &amp; Fifty</em></h2>
-            <p style="margin-top:6px;">Single Turban in all 13 shades (plus custom color requests) and Turban Fifty featuring Black (Common), White (Common) &amp; 35 color shades.</p>
+            <p style="margin-top:6px;">Single Turban in all 13 shades (plus custom color requests) and Turban Fifty featuring Black (Common), White (Common) &amp; all shades shown in our two Fifty photos.</p>
           </div>
           <a href="#/shop/turban-fifty" class="section-link">Explore Turban &amp; Fifty &rarr;</a>
         </div>
         <div class="two-col-grid">${turbanFifty.map(productCardHTML).join("")}</div>
 
-        <div class="fifty-grid-cards" aria-label="Quick Fifty color preview">
-          ${FIFTY_COLORS.slice(0, 8).map((f) => `
-            <a href="#/product/fifty-cloth?color=${esc(f.id)}" class="fifty-card">
-              <img src="${esc(f.image)}" alt="${esc(f.name)} Fifty" loading="lazy" />
-              <strong>${esc(f.name)}</strong>
-              <span>${f.isCommon ? "Common Shade" : "Color Fifty"}</span>
-            </a>`).join("")}
+        <div class="two-col-grid" style="margin-top:24px;" aria-label="Fifty color stack photos">
+          <a href="#/product/fifty-cloth" class="fifty-card">
+            <img src="./fifty-stack-1.jpg" alt="Turban Fifty Pastel &amp; Bright Shades" loading="lazy" style="aspect-ratio:4/3;object-fit:contain;" />
+            <strong>Pastel &amp; Bright Shades</strong>
+            <span>10 Shades Shown</span>
+          </a>
+          <a href="#/product/fifty-cloth" class="fifty-card">
+            <img src="./fifty-stack-2.jpg" alt="Turban Fifty Classic &amp; Deep Shades" loading="lazy" style="aspect-ratio:4/3;object-fit:contain;" />
+            <strong>Classic &amp; Deep Shades (Black &amp; White Common)</strong>
+            <span>10 Shades Shown</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1168,8 +1185,10 @@ function renderShop(categoryId = "all") {
   const activeCat = categoryId === "all" ? null : CATEGORIES.find((c) => c.id === categoryId);
   const title = activeCat ? activeCat.name : `Shop All ${PRODUCTS.length} Products`;
   const sub = activeCat
-    ? `${activeCat.tagline} · Shipping charges ${shippingRangeText(true)} (vary by city / location).`
-    : `Worldwide Order · Shipping charges ${shippingRangeText(true)} (vary by city / location) · View prices in INR, CAD, USD & EUR.`;
+    ? activeCat.id === "baaj"
+      ? `${activeCat.tagline}`
+      : `${activeCat.tagline} · Shipping charges ${shippingRangeText(true)} (vary by city / location).`
+    : `Worldwide Order · Standard shipping ${shippingRangeText(true)} (no shipping charges on Baaj / Salai) · Prices in INR, CAD, USD & EUR.`;
 
   main.innerHTML = `
     <section class="shop-hero">
@@ -1308,7 +1327,11 @@ function renderProduct(handle, params = new URLSearchParams()) {
       lines.push(`Selected Option: ${v.label}`);
       if (reqColor) lines.push(`Requested Shade/Note: ${reqColor}`);
     }
-    lines.push(`Shipping: Worldwide Order (${shippingRangeText(true)}, varies by city). Please confirm availability & final total. Dhanvaad!`);
+    lines.push(
+      product.noShipping
+        ? `Shipping: Worldwide Order (no extra shipping charges on Baaj / Salai). Please confirm availability. Dhanvaad!`
+        : `Shipping: Worldwide Order (${shippingRangeText(true)}, varies by city). Please confirm availability & final total. Dhanvaad!`
+    );
     return lines.filter(Boolean).join("\n");
   };
 
@@ -1392,7 +1415,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
                   <img src="${esc(getProductPrimaryImage(a))}" alt="${esc(a.title)}" style="object-fit:contain;background:#fff;padding:2px;" />
                   <div class="addon-info">
                     <strong>${esc(a.title)}</strong>
-                    <span>${a.priceTBD ? "Price TBD" : `${formatMoney(a.variants[0].price)} (+ ${shippingRangeText()} ship)`}</span>
+                    <span>${a.priceTBD ? "Price TBD" : a.noShipping ? formatMoney(a.variants[0].price) : `${formatMoney(a.variants[0].price)} (+ ${shippingRangeText()} ship)`}</span>
                   </div>
                   <button class="btn btn-outline btn-sm" data-addon-add="${esc(a.handle)}">+ Add</button>
                 </div>`).join("")}
@@ -1411,7 +1434,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
             ` : ""}
             <div class="acc-item">
               <button class="acc-trigger">Worldwide Order Shipping &amp; Refund Policy <span class="acc-plus">+</span></button>
-              <div class="acc-panel"><p>We accept <strong>Worldwide Orders</strong> shipped from Rajpura, Punjab within 2–3 business days. <strong>Shipping charges: ${shippingRangeText(true)}</strong> (varies by city / location). <strong>Refund Policy:</strong> Refund accepted <strong>only</strong> if the color is incorrect, there is a mistake in your order, or the wrong item was sent — and the item <strong>must NOT be washed</strong>. Contact ${esc(BRAND.ownerName)} (${esc(BRAND.phone)}) or email ${esc(BRAND.email)} within 48 hours of delivery.</p></div>
+              <div class="acc-panel"><p>We accept <strong>Worldwide Orders</strong> shipped from Rajpura, Punjab within 2–3 business days. ${product.noShipping ? `<strong>No extra shipping charges</strong> on ${esc(product.title)}.` : `<strong>Shipping charges: ${shippingRangeText(true)}</strong> (varies by city / location).`} <strong>Refund Policy:</strong> Refund accepted <strong>only</strong> if the color is incorrect, there is a mistake in your order, or the wrong item was sent — and the item <strong>must NOT be washed</strong>. Contact ${esc(BRAND.ownerName)} (${esc(BRAND.phone)}) or email ${esc(BRAND.email)} within 48 hours of delivery.</p></div>
             </div>
           </div>
         </div>
@@ -1499,13 +1522,22 @@ function renderProduct(handle, params = new URLSearchParams()) {
       syncShadeRequestLinks();
     } else {
       const v = product.variants.find((x) => x.id === cfg.variantId) || product.variants[0];
-      priceCard.innerHTML = `
-        <div class="pdp-price-main">
-          <strong>${formatMoney(v.price)}</strong>
-          <span class="ship-chip">+ ${shippingRangeText()} shipping</span>
-        </div>
-        <div class="price-breakdown">${esc(product.optionLabel)}: ${esc(v.label)} · Shipping charges ${shippingRangeText(true)} vary by city / location · Est. total ${formatMoney(v.price + BRAND.shippingMinINR)}–${formatMoney(v.price + BRAND.shippingMaxINR, true)}</div>`;
-      stickyMeta.textContent = `${v.label} · ${formatMoney(v.price)} (+ ${shippingRangeText()} ship)`;
+      if (product.noShipping) {
+        priceCard.innerHTML = `
+          <div class="pdp-price-main">
+            <strong>${formatMoney(v.price)}</strong>
+          </div>
+          <div class="price-breakdown">${esc(product.optionLabel)}: ${esc(v.label)} · No shipping charges · ${state.currency}</div>`;
+        stickyMeta.textContent = `${v.label} · ${formatMoney(v.price, true)}`;
+      } else {
+        priceCard.innerHTML = `
+          <div class="pdp-price-main">
+            <strong>${formatMoney(v.price)}</strong>
+            <span class="ship-chip">+ ${shippingRangeText()} shipping</span>
+          </div>
+          <div class="price-breakdown">${esc(product.optionLabel)}: ${esc(v.label)} · Shipping charges ${shippingRangeText(true)} vary by city / location · Est. total ${formatMoney(v.price + BRAND.shippingMinINR)}–${formatMoney(v.price + BRAND.shippingMaxINR, true)}</div>`;
+        stickyMeta.textContent = `${v.label} · ${formatMoney(v.price)} (+ ${shippingRangeText()} ship)`;
+      }
       addBtn.textContent = `Add to Bag — ${formatMoney(v.price * cfg.qty)}`;
     }
   };
@@ -1830,6 +1862,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
         title: product.title,
         image: v.image || getProductPrimaryImage(product),
         priceINR: v.price,
+        noShipping: Boolean(product.noShipping),
         isTBD: Boolean(product.priceTBD || v.price === 0),
         qty: cfg.qty,
         meta: `${product.optionLabel}: ${v.label}`,
@@ -1850,6 +1883,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
         title: a.title,
         image: v.image || getProductPrimaryImage(a),
         priceINR: v.price,
+        noShipping: Boolean(a.noShipping),
         isTBD: Boolean(a.priceTBD || v.price === 0),
         qty: 1,
         meta: `${a.optionLabel}: ${v.label}`,
