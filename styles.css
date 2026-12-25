@@ -63,8 +63,8 @@ h1, h2, h3, h4, p { margin: 0; }
 .ts-wordmark { display: flex; flex-direction: column; line-height: 1; text-align: left; }
 .ts-name {
   font-family: var(--font-display);
-  font-size: 21px; font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 19px; font-weight: 700;
+  letter-spacing: 0.13em;
   background: linear-gradient(90deg, #e7c985, #fff0cf, #c9a45c);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   white-space: nowrap;
@@ -76,7 +76,7 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 .ts-lockup-sm .ts-name { font-size: 18px; }
 .ts-lockup-footer .ts-crest { width: 58px; height: 48px; }
-.ts-lockup-footer .ts-name { font-size: 24px; }
+.ts-lockup-footer .ts-name { font-size: 21px; }
 
 /* ---------- Typography Helpers ---------- */
 .eyebrow {

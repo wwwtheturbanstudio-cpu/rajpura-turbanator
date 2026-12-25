@@ -121,7 +121,7 @@ function starsHTML(rating) {
 }
 
 function crestSVG(className = "foil-box-crest") {
-  return `<img src="./turban-logo.svg" alt="Turban Studio logo" class="${className}" />`;
+  return `<img src="./turban-logo.svg" alt="The Turban Studio logo" class="${className}" />`;
 }
 
 function refundBoxHTML() {
@@ -538,7 +538,7 @@ function openCheckoutPreview() {
   const hasTBD = state.cart.some((i) => i.isTBD);
   const waSummary = encodeURIComponent(
     [
-      `Sat Sri Akal ${BRAND.ownerName} (Turban Studio)!`,
+      `Sat Sri Akal ${BRAND.ownerName} (The Turban Studio)!`,
       `I'd like to confirm this order (India Only):`,
       ...state.cart.map((i) => `• ${i.qty}× ${i.title}${i.meta ? ` (${i.meta})` : ""}${i.customMsg ? ` | Box text: "${i.customMsg}"` : ""}`),
       hasTBD ? `Total: Quote on Request` : `Estimated Total: ${formatMoney(subtotal, true)}`,
@@ -547,7 +547,7 @@ function openCheckoutPreview() {
   );
   closeCartDrawer();
   openModal(`
-    <span class="eyebrow">Turban Studio · India Only Order Inquiry</span>
+    <span class="eyebrow">The Turban Studio · India Only Order Inquiry</span>
     <h2 class="display-title" style="font-size:32px;margin:8px 0 8px;">Order Summary</h2>
     <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Send your order directly to <strong>${esc(BRAND.ownerName)} (${esc(BRAND.phone)})</strong> on WhatsApp to confirm payment &amp; delivery across India. For failed transactions or technical issues, email <strong>${esc(BRAND.email)}</strong>.</p>
     <div style="border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin-bottom:14px;display:flex;flex-direction:column;gap:10px;">
@@ -788,10 +788,10 @@ function bindFeedbackForm() {
   const syncLinks = () => {
     const nm = document.getElementById("fbName").value.trim() || "Customer";
     const st = document.getElementById("fbStatus").value;
-    const tx = document.getElementById("fbText").value.trim() || "Sharing feedback on Turban Studio website.";
-    const msg = `Website Feedback for Turban Studio\nName: ${nm}\nRating: ${rating}/5\nStatus: ${st}\nComment: ${tx}`;
+    const tx = document.getElementById("fbText").value.trim() || "Sharing feedback on The Turban Studio website.";
+    const msg = `Website Feedback for The Turban Studio\nName: ${nm}\nRating: ${rating}/5\nStatus: ${st}\nComment: ${tx}`;
     document.getElementById("fbWaLink").href = `https://wa.me/${BRAND.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-    document.getElementById("fbMailLink").href = `mailto:${BRAND.email}?subject=${encodeURIComponent("Turban Studio Website Feedback")}&body=${encodeURIComponent(msg)}`;
+    document.getElementById("fbMailLink").href = `mailto:${BRAND.email}?subject=${encodeURIComponent("The Turban Studio Website Feedback")}&body=${encodeURIComponent(msg)}`;
   };
   starBtns.forEach((btn) =>
     btn.addEventListener("click", () => {
@@ -860,7 +860,7 @@ function renderHome() {
         <div class="hero-copy">
           <span class="eyebrow eyebrow-light">Sat Sri Akal · Rajpura Turbanator · Nishan Singh Lubana</span>
           <h1 class="hero-title">Crowned in tradition, <em>tied in pride.</em></h1>
-          <p class="hero-sub">Official store of <strong>Rajpura Turbanator (@rajpura_turbanator)</strong> in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 16-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — shipping across <strong>India only</strong> with prices in INR, CAD, USD &amp; EUR.</p>
+          <p class="hero-sub">Official store of <strong>The Turban Studio</strong> (<strong>Rajpura Turbanator · @rajpura_turbanator</strong>) in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 16-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — shipping across <strong>India only</strong> with prices in INR, CAD, USD &amp; EUR.</p>
           <div class="hero-actions">
             <a href="#/shop/gift-boxes" class="btn btn-gold">Gift Boxes &amp; Combo</a>
             <a href="#/shop/turban-fifty" class="btn btn-outline-light">Turban &amp; Fifty</a>
@@ -1020,7 +1020,7 @@ function renderHome() {
             Unsure which <em>length</em> or <em>fabric</em> to gift?
           </h2>
           <p style="color:rgba(242,234,224,0.75);margin-top:14px;max-width:480px;">
-            Every Turban Studio dastaar comes double-stitched and double-washed. Pick the style below for our length &amp; fabric recommendation.
+            Every The Turban Studio dastaar comes double-stitched and double-washed. Pick the style below for our length &amp; fabric recommendation.
           </p>
           <div class="style-pills">
             ${STYLE_GUIDE.map((s) => `
@@ -1182,7 +1182,7 @@ function renderShop(categoryId = "all") {
   main.innerHTML = `
     <section class="shop-hero">
       <div class="container">
-        <span class="eyebrow eyebrow-light">Turban Studio · India Only</span>
+        <span class="eyebrow eyebrow-light">The Turban Studio · India Only</span>
         <h1>${esc(title)}</h1>
         <p>${esc(sub)}</p>
       </div>
@@ -1290,7 +1290,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
     const reqColor = cfg.shadeRequest.trim();
     const who = cfg.customerName.trim();
     const lines = [
-      `Sat Sri Akal ${BRAND.ownerName} (Turban Studio)!`,
+      `Sat Sri Akal ${BRAND.ownerName} (The Turban Studio)!`,
       who ? `Name: ${who}` : null,
       `Product: ${product.title}`,
     ];
@@ -1570,7 +1570,7 @@ function renderProduct(handle, params = new URLSearchParams()) {
         </div>
 
         <div class="config-group">
-          <div class="config-label">Stitching <span>Included on all Turban Studio paggs</span></div>
+          <div class="config-label">Stitching <span>Included on all The Turban Studio paggs</span></div>
           <div class="stitch-badge">✓ Double (Stitched) Normal Pagg</div>
         </div>
 
@@ -1905,7 +1905,7 @@ function renderBooking() {
 function renderGuides() {
   const main = document.getElementById("main-content");
   main.innerHTML = `
-    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">Turban Studio Knowledge</span><h1>Pagg Length, Fabric &amp; <em>Care Guide</em></h1><p>Every dastaar is double-washed and double-stitched, ready to tie straight out of the box.</p></div></section>
+    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">The Turban Studio Knowledge</span><h1>Pagg Length, Fabric &amp; <em>Care Guide</em></h1><p>Every dastaar is double-washed and double-stitched, ready to tie straight out of the box.</p></div></section>
     <section class="section"><div class="container" style="display:flex;flex-direction:column;gap:36px;">
       <div class="info-card">
         <span class="eyebrow">Length Reference</span>
@@ -1947,7 +1947,7 @@ function renderTrackOrder() {
 function renderContact() {
   const main = document.getElementById("main-content");
   main.innerHTML = `
-    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">India Only · Direct Support</span><h1>Contact <em>Turban Studio</em></h1><p>Message ${esc(BRAND.ownerName)} on ${esc(BRAND.phone)} for any query, or email ${esc(BRAND.email)} for order, failed transaction, or technical issues.</p></div></section>
+    <section class="shop-hero"><div class="container"><span class="eyebrow eyebrow-light">India Only · Direct Support</span><h1>Contact <em>The Turban Studio</em></h1><p>Message ${esc(BRAND.ownerName)} on ${esc(BRAND.phone)} for any query, or email ${esc(BRAND.email)} for order, failed transaction, or technical issues.</p></div></section>
     <section class="section"><div class="container two-col-grid">
       <div class="info-card"><span class="eyebrow">Send a Query / Issue</span><h2 class="display-title" style="font-size:32px;margin:8px 0 10px;">Get in touch</h2>
         <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">${esc(BRAND.emailSupportNote)}</p>

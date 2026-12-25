@@ -12,8 +12,8 @@
 // =========================================================================
 
 export const BRAND = {
-  name: "TURBAN STUDIO",
-  shortName: "Turban Studio",
+  name: "THE TURBAN STUDIO",
+  shortName: "The Turban Studio",
   ownerName: "Nishan Singh Lubana",
   tagline: "Crowned in Tradition · Tied in Pride",
   subline: "Dastaar · Shaan · Heritage",
@@ -922,7 +922,7 @@ export const POLICIES = {
     title: "Shipping Policy (India Only)",
     updated: "Last updated 2026",
     sections: [
-      { h: "India-Only Delivery", p: "Turban Studio ships product orders within India only from Rajpura, Punjab. For wedding & occasion turban-tying bookings, Nishan Singh Lubana travels all over Punjab, India, and international destinations like Dubai (call +91 9888565571 only)." },
+      { h: "India-Only Delivery", p: "The Turban Studio ships product orders within India only from Rajpura, Punjab. For wedding & occasion turban-tying bookings, Nishan Singh Lubana travels all over Punjab, India, and international destinations like Dubai (call +91 9888565571 only)." },
       { h: "Processing & Dispatch", p: "Orders are handcrafted, personalized, and dispatched from Rajpura, Punjab within 2–3 business days (excluding public holidays)." },
       { h: "Delivery Time & Tracking", p: "Standard delivery takes 3–5 days within Punjab & North India and 5–9 business days across the rest of India. Free shipping applies on qualifying combo orders." },
       { h: "Need Help With an Order?", p: "Message Nishan Singh Lubana on WhatsApp/SMS at +91 9888565571 or email any order, transaction, or technical issue to www.theturbanstudio@gmail.com." },
