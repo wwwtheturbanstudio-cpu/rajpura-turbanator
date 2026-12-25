@@ -618,7 +618,7 @@ function productCardHTML(p) {
         </a>
         ${
           p.badge
-            ? `<div class="pc-badges"><span class="pc-badge ${p.badge.includes("Save") || p.badge.includes("Sale") || p.badge.includes("Off") ? "pc-badge-sale" : p.badge === "Bestseller" || p.badge === "Request Any Shade" || p.badge === "16 Colors" || p.badge === "Combo Deal" ? "pc-badge-gold" : ""}">${esc(p.badge)}</span></div>`
+            ? `<div class="pc-badges"><span class="pc-badge ${p.badge.includes("Save") || p.badge.includes("Sale") || p.badge.includes("Off") ? "pc-badge-sale" : p.badge === "Bestseller" || p.badge === "Request Any Shade" || p.badge === "37 Colors" || p.badge === "Combo Deal" ? "pc-badge-gold" : ""}">${esc(p.badge)}</span></div>`
             : ""
         }
         <button class="pc-wish ${isSaved ? "active" : ""}" data-wish="${esc(p.handle)}" aria-label="Save ${esc(p.title)}">
@@ -852,7 +852,7 @@ function renderHome() {
         <div class="hero-copy">
           <span class="eyebrow eyebrow-light">Sat Sri Akal · Rajpura Turbanator · Nishan Singh Lubana</span>
           <h1 class="hero-title">Crowned in tradition, <em>tied in pride.</em></h1>
-          <p class="hero-sub">Official store of <strong>The Turban Studio</strong> (<strong>Rajpura Turbanator · @rajpura_turbanator</strong>) in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 16-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — <strong>Worldwide Order</strong> shipping with prices in INR, CAD, USD &amp; EUR.</p>
+          <p class="hero-sub">Official store of <strong>The Turban Studio</strong> (<strong>Rajpura Turbanator · @rajpura_turbanator</strong>) in Rajpura, Punjab. Double-washed, double-stitched Dastaar gift boxes &amp; combos, Single Turban &amp; 37-color Fifty collection, Simple / Royal / Round Head Baaj, and grooming essentials — <strong>Worldwide Order</strong> shipping with prices in INR, CAD, USD &amp; EUR.</p>
           <div class="hero-actions">
             <a href="#/shop/gift-boxes" class="btn btn-gold">Gift Boxes &amp; Combo</a>
             <a href="#/shop/turban-fifty" class="btn btn-outline-light">Turban &amp; Fifty</a>
@@ -860,7 +860,7 @@ function renderHome() {
           </div>
           <div class="hero-metrics">
             <div class="hero-metric"><strong>${PRODUCTS.length}</strong><span>Curated Products</span></div>
-            <div class="hero-metric"><strong>16</strong><span>Fifty Colors</span></div>
+            <div class="hero-metric"><strong>37</strong><span>Fifty Colors</span></div>
             <div class="hero-metric"><strong>Worldwide</strong><span>Orders</span></div>
           </div>
         </div>
@@ -909,14 +909,14 @@ function renderHome() {
       </div>
     </section>
 
-    <!-- 2. DASTAAR / TURBAN & FIFTY (Single Turban + Turban Fifty 16 Colors) -->
+    <!-- 2. DASTAAR / TURBAN & FIFTY (Single Turban + Turban Fifty 37 Colors) -->
     <section class="section section-cream">
       <div class="container">
         <div class="section-head">
           <div>
             <span class="eyebrow">New Dedicated Collection</span>
             <h2>Dastaar / <em>Turban &amp; Fifty</em></h2>
-            <p style="margin-top:6px;">Single Turban in all 13 shades (plus custom color requests) and Turban Fifty featuring Black (Common), White (Common) &amp; 14 color shades.</p>
+            <p style="margin-top:6px;">Single Turban in all 13 shades (plus custom color requests) and Turban Fifty featuring Black (Common), White (Common) &amp; 35 color shades.</p>
           </div>
           <a href="#/shop/turban-fifty" class="section-link">Explore Turban &amp; Fifty &rarr;</a>
         </div>

@@ -3,7 +3,7 @@
 // Owner: Nishan Singh Lubana | +91 9888565571 | www.theturbanstudio@gmail.com
 // Categories:
 //   - Dastaar Gift Boxes & Combo with Accessories (3): Foundation, Essential, Duo
-//   - Dastaar / Turban & Fifty (2): Single Turban, Turban Fifty (16 shades)
+//   - Dastaar / Turban & Fifty (2): Single Turban, Turban Fifty (37 shades)
 //   - Baaj / Salai (3): Simple Baaj / Salai, Royal Engraved, Round Head
 //   - Beard Brushes (2)
 //   - Wooden Combs / Kanga (3) — Small Sandalwood Comb (Kanga) removed
@@ -92,24 +92,45 @@ export const TURBAN_COLORS = [
   { id: "dark-brown", name: "Brown", label: "Brown (Top-selling)", hex: "#2F1E1B", badge: "Top-selling" },
 ];
 
-// Clean unbranded studio Fifty colors (Black & White labeled Common!)
+// 37 original studio-rendered Fifty colors branded "The Turban Studio" (Black & White labeled Common!)
 export const FIFTY_COLORS = [
   { id: "black-common", name: "Black (Common)", hex: "#222123", image: "./fifty-black.jpg", isCommon: true },
   { id: "white-common", name: "White (Common)", hex: "#F3F2EF", image: "./fifty-white.jpg", isCommon: true },
+  { id: "cream", name: "Off-White / Cream", hex: "#EADEC6", image: "./fifty-cream.jpg" },
+  { id: "beige", name: "Beige / Sand", hex: "#D4C0A2", image: "./fifty-beige.jpg" },
+  { id: "skin", name: "Skin / Fawn", hex: "#C8A88A", image: "./fifty-skin.jpg" },
+  { id: "dusty-taupe", name: "Dusty Taupe", hex: "#8E7B73", image: "./fifty-dusty-taupe.jpg" },
+  { id: "light-grey", name: "Light Grey", hex: "#B8B7B4", image: "./fifty-light-grey.jpg" },
+  { id: "charcoal-grey", name: "Charcoal Grey", hex: "#545458", image: "./fifty-charcoal.jpg" },
   { id: "red", name: "Red", hex: "#B61C20", image: "./fifty-red.jpg" },
+  { id: "crimson", name: "Crimson / Cherry", hex: "#8E1628", image: "./fifty-crimson.jpg" },
   { id: "maroon", name: "Maroon", hex: "#621820", image: "./fifty-maroon.jpg" },
-  { id: "navy-blue", name: "Navy Blue", hex: "#1C2A4E", image: "./fifty-navy.jpg" },
-  { id: "royal-blue", name: "Royal Blue", hex: "#2E48AF", image: "./fifty-royal-blue.jpg" },
-  { id: "sky-blue", name: "Sky Blue", hex: "#78C6DA", image: "./fifty-sky-blue.jpg" },
-  { id: "yellow", name: "Yellow", hex: "#EAC040", image: "./fifty-yellow.jpg" },
+  { id: "wine", name: "Wine / Burgundy", hex: "#4B1424", image: "./fifty-wine.jpg" },
+  { id: "rust", name: "Rust / Terracotta", hex: "#B85422", image: "./fifty-rust.jpg" },
   { id: "orange", name: "Kesari / Orange", hex: "#E87624", image: "./fifty-orange.jpg" },
+  { id: "mustard", name: "Basanti / Mustard", hex: "#D8A228", image: "./fifty-mustard.jpg" },
+  { id: "yellow", name: "Yellow", hex: "#EAC040", image: "./fifty-yellow.jpg" },
   { id: "peach", name: "Peach", hex: "#EEBAA2", image: "./fifty-peach.jpg" },
   { id: "light-pink", name: "Light Pink", hex: "#EEC0D2", image: "./fifty-light-pink.jpg" },
+  { id: "baby-pink", name: "Baby Pink", hex: "#EB9EB8", image: "./fifty-baby-pink.jpg" },
   { id: "rose-pink", name: "Rose Pink", hex: "#E4607A", image: "./fifty-hot-pink.jpg" },
-  { id: "parrot-green", name: "Parrot Green", hex: "#86AC4C", image: "./fifty-parrot-green.jpg" },
-  { id: "purple", name: "Purple", hex: "#6C42A2", image: "./fifty-purple.jpg" },
+  { id: "rani-pink", name: "Rani / Dark Pink", hex: "#C82868", image: "./fifty-rani-pink.jpg" },
+  { id: "magenta", name: "Magenta", hex: "#98225C", image: "./fifty-magenta.jpg" },
   { id: "lavender", name: "Lavender", hex: "#A696D4", image: "./fifty-lavender.jpg" },
+  { id: "orchid", name: "Orchid / Mauve", hex: "#AA6EAE", image: "./fifty-orchid.jpg" },
+  { id: "purple", name: "Purple", hex: "#6C42A2", image: "./fifty-purple.jpg" },
+  { id: "navy-blue", name: "Navy Blue", hex: "#1C2A4E", image: "./fifty-navy.jpg" },
+  { id: "royal-blue", name: "Royal Blue", hex: "#2E48AF", image: "./fifty-royal-blue.jpg" },
+  { id: "peacock", name: "Mor Pankh / Peacock", hex: "#14667C", image: "./fifty-peacock.jpg" },
+  { id: "deep-teal", name: "Deep Teal", hex: "#0E3C4C", image: "./fifty-deep-teal.jpg" },
+  { id: "firozi", name: "Firozi / Turquoise", hex: "#2DA8BC", image: "./fifty-firozi.jpg" },
+  { id: "sky-blue", name: "Sky Blue", hex: "#78C6DA", image: "./fifty-sky-blue.jpg" },
+  { id: "sea-green", name: "Sea Green / Mint", hex: "#74BA9C", image: "./fifty-sea-green.jpg" },
+  { id: "parrot-green", name: "Parrot Green", hex: "#86AC4C", image: "./fifty-parrot-green.jpg" },
+  { id: "olive-green", name: "Mehndi / Olive", hex: "#727644", image: "./fifty-olive.jpg" },
+  { id: "bottle-green", name: "Bottle Green", hex: "#144830", image: "./fifty-bottle-green.jpg" },
   { id: "brown", name: "Brown", hex: "#9A5828", image: "./fifty-brown.jpg" },
+  { id: "dark-brown", name: "Dark Brown / Coffee", hex: "#462E24", image: "./fifty-dark-brown.jpg" },
 ];
 
 export const BAAJ_STYLES = [
@@ -162,7 +183,7 @@ export const CATEGORIES = [
     name: "Dastaar / Turban & Fifty",
     shortName: "Turban & Fifty",
     count: 2,
-    tagline: "Single Turban (₹1,800) & Turban Fifty (₹120) in 16 clean shades.",
+    tagline: "Single Turban (₹1,800) & Turban Fifty (₹120) in 37 branded shades.",
     image: "./single-turban-box.jpg",
   },
   {
@@ -412,13 +433,13 @@ export const PRODUCTS = [
     id: "fifty-cloth",
     handle: "fifty-cloth",
     title: "Turban Fifty (Under-Turban Cloth)",
-    subtitle: "Black (Common), White (Common) & 14 Matching Color Shades",
+    subtitle: "Black (Common), White (Common) & 35 Matching Color Shades",
     category: "turban-fifty",
     featuredRank: 5,
     type: "fifty",
     enable3D: true,
     priceTBD: false,
-    badge: "16 Colors",
+    badge: "37 Colors",
     rating: null,
     reviewCount: 0,
     priceMin: 120,
@@ -433,10 +454,10 @@ export const PRODUCTS = [
       image: f.image,
       isCommon: Boolean(f.isCommon),
     })),
-    shortDesc: "Breathable cotton pleated Fifty designed to keep your forehead neat, absorb sweat, and contrast crisply beneath any Dastaar. Choose Black (Common), White (Common), or match any of our 14 rich color shades — ₹120 each (+ ₹50–₹100 shipping varying by city / location). Message +91 9888565571 for bulk packs.",
+    shortDesc: "Breathable cotton pleated Fifty designed to keep your forehead neat, absorb sweat, and contrast crisply beneath any Dastaar. Choose Black (Common), White (Common), or match any of our 35 rich color shades — ₹120 each (+ ₹50–₹100 shipping varying by city / location). Message +91 9888565571 for bulk packs.",
     specs: [
       "Black (Common) & White (Common) always stocked",
-      "14 additional color-matched Fifty shades",
+      "35 additional color-matched Fifty shades branded The Turban Studio",
       "Soft breathable cotton weave with neat stitched pleats",
       "₹120 + ₹50–₹100 shipping (varies by city / location)",
     ],
