@@ -277,14 +277,6 @@ function initChrome() {
     if (e.key === "Escape") { closeSearch(); closeCartDrawer(); closeModal(); closeMobile(); }
   });
 
-  document.getElementById("newsletterForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("newsletterEmail");
-    if (!input.value.trim()) return;
-    input.value = "";
-    showToast("Sat Sri Akal! Welcome to the Sardar Ji Club.");
-  });
-
   // Bottom Gift Box Insert Card theme toggle (Matte Black / Warm Ivory)
   const scStage = document.getElementById("siteCardsStage");
   const scObs = document.getElementById("siteCardObsBtn");
